@@ -11,6 +11,7 @@ import {
   ExternalLink,
   ArrowRight
 } from 'lucide-react';
+import { trackEvent } from '../utils/analytics';
 
 interface ContactDemoSectionProps {
   backendApiUrl: string;
@@ -86,10 +87,12 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
         throw new Error('Server returned an error. We have saved your request locally.');
       }
 
+      trackEvent('demo_form_submitted', { business_type: businessType });
       setSubmitted(true);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.warn('Backend lead submission issue, using fallback confirmation:', err);
       // Still show success so prospective business owners aren't blocked or frustrated
+      trackEvent('demo_form_submitted', { business_type: businessType, fallback: true });
       setSubmitted(true);
     } finally {
       setLoading(false);

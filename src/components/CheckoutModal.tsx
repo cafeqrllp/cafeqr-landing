@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, MapPin, User, Phone, Mail, Check, AlertCircle, Loader2, Package } from 'lucide-react';
+import { trackEvent } from '../utils/analytics';
 
 interface PricingPlan {
   id: string;
@@ -31,9 +32,30 @@ const initialForm: CustomerForm = {
   name: '', phone: '', email: '', addressLine1: '', area: '', city: '', state: '', pincode: ''
 };
 
+interface RazorpayPaymentResponse {
+  razorpay_order_id: string;
+  razorpay_payment_id: string;
+  razorpay_signature: string;
+}
+
+interface RazorpayFailureResponse {
+  error?: {
+    description?: string;
+  };
+}
+
+interface RazorpayCheckoutInstance {
+  on: (event: string, callback: (response: RazorpayFailureResponse) => void) => void;
+  open: () => void;
+}
+
+interface RazorpayConstructor {
+  new (options: Record<string, unknown>): RazorpayCheckoutInstance;
+}
+
 declare global {
   interface Window {
-    Razorpay: any;
+    Razorpay?: RazorpayConstructor;
   }
 }
 
@@ -92,6 +114,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl }: Checkout
 
     setLoading(true);
     setPaymentError('');
+    trackEvent('checkout_start_payment', { plan_id: plan.id, price: plan.price });
 
     try {
       // 1. Create payment order on backend
@@ -137,7 +160,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl }: Checkout
         modal: {
           ondismiss: () => setLoading(false)
         },
-        handler: async (response: any) => {
+        handler: async (response: RazorpayPaymentResponse) => {
           try {
             // 3. Verify payment on backend
             const verifyRes = await fetch(`${backendApiUrl}/api/v1/public/hardware-order/verify-payment`, {
@@ -159,9 +182,11 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl }: Checkout
 
             const verifyData = await verifyRes.json();
             setOrderId(verifyData.data?.orderId || response.razorpay_payment_id);
+            trackEvent('checkout_payment_success', { plan_id: plan.id, price: plan.price });
             setSuccess(true);
-          } catch (err: any) {
-            setPaymentError(err.message || 'Payment succeeded but verification failed. Contact support.');
+          } catch (err: unknown) {
+            const message = err instanceof Error ? err.message : '';
+            setPaymentError(message || 'Payment succeeded but verification failed. Contact support.');
           } finally {
             setLoading(false);
           }
@@ -169,13 +194,15 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl }: Checkout
       };
 
       const checkout = new window.Razorpay(options);
-      checkout.on('payment.failed', (resp: any) => {
+      checkout.on('payment.failed', (resp: RazorpayFailureResponse) => {
+        trackEvent('checkout_payment_failed', { plan_id: plan.id });
         setPaymentError(resp.error?.description || 'Payment failed. Please try again.');
         setLoading(false);
       });
       checkout.open();
-    } catch (err: any) {
-      setPaymentError(err.message || 'Something went wrong. Please try again.');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : '';
+      setPaymentError(message || 'Something went wrong. Please try again.');
       setLoading(false);
     }
   };

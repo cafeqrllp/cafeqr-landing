@@ -1,22 +1,23 @@
-import { useState, useEffect } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { X, Sparkles, ChevronRight } from 'lucide-react';
 
-export default function GooglePreferredSourceBanner() {
-  const [visible, setVisible] = useState(false);
+const emptySubscribe = () => () => {};
 
-  useEffect(() => {
-    try {
-      const dismissed = localStorage.getItem('cafeqr_promo_banner_dismissed');
-      if (!dismissed) {
-        setVisible(true);
-      }
-    } catch {
-      setVisible(true);
-    }
-  }, []);
+function getBannerInitialVisible(): boolean {
+  try {
+    return !localStorage.getItem('cafeqr_promo_banner_dismissed');
+  } catch {
+    return true;
+  }
+}
+
+export default function GooglePreferredSourceBanner() {
+  const [dismissedInSession, setDismissedInSession] = useState(false);
+  const canShowOnClient = useSyncExternalStore(emptySubscribe, getBannerInitialVisible, () => false);
+  const visible = canShowOnClient && !dismissedInSession;
 
   const handleDismiss = () => {
-    setVisible(false);
+    setDismissedInSession(true);
     try {
       localStorage.setItem('cafeqr_promo_banner_dismissed', 'true');
     } catch {
