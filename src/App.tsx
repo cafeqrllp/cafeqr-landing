@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import Lenis from '@studio-freight/lenis';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -41,6 +41,7 @@ import GooglePreferredSourceBanner from './components/GooglePreferredSourceBanne
 import GoogleReviewsSection from './components/GoogleReviewsSection';
 import ContactDemoSection from './components/ContactDemoSection';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+import { initAnalytics, trackEvent } from './utils/analytics';
 
 // ── Pricing Plans ─────────────────────────────────────────────────────────────
 
@@ -122,7 +123,7 @@ const features = [
 
 const getPosLoginUrl = (): string => {
   if (typeof window !== 'undefined') {
-    const envUrl = (import.meta as any).env?.VITE_POS_LOGIN_URL;
+    const envUrl = import.meta.env?.VITE_POS_LOGIN_URL;
     if (envUrl) return envUrl;
     const hostname = window.location.hostname.toLowerCase();
     if (hostname.includes('test') || hostname === 'localhost' || hostname === '127.0.0.1') {
@@ -135,7 +136,7 @@ const getPosLoginUrl = (): string => {
 
 const getBackendApiUrl = (): string => {
   if (typeof window !== 'undefined') {
-    const envUrl = (import.meta as any).env?.VITE_BACKEND_API_URL;
+    const envUrl = import.meta.env?.VITE_BACKEND_API_URL;
     if (envUrl) return envUrl;
     const hostname = window.location.hostname.toLowerCase();
     if (hostname.includes('test') || hostname === 'localhost' || hostname === '127.0.0.1') {
@@ -146,11 +147,29 @@ const getBackendApiUrl = (): string => {
   return 'https://app.cafeqr.in';
 };
 
+const emptySubscribe = () => () => {};
+
+function subscribeRoute(callback: () => void) {
+  window.addEventListener('hashchange', callback);
+  window.addEventListener('popstate', callback);
+  return () => {
+    window.removeEventListener('hashchange', callback);
+    window.removeEventListener('popstate', callback);
+  };
+}
+
+function getRouteSnapshot(): 'home' | 'terms' {
+  const hash = window.location.hash.toLowerCase();
+  const path = window.location.pathname.toLowerCase();
+  return hash === '#terms' || path === '/terms' ? 'terms' : 'home';
+}
+
 function App() {
-  const [currentView, setCurrentView] = useState<'home' | 'terms'>('home');
+  const currentView = useSyncExternalStore(subscribeRoute, getRouteSnapshot, () => 'home');
+  const isClient = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const posLoginUrl = isClient ? getPosLoginUrl() : 'https://cafeqr-frontend.pages.dev/login/';
+  const backendApiUrl = isClient ? getBackendApiUrl() : 'https://app.cafeqr.in';
   const [activeApp, setActiveApp] = useState<'pos' | 'delivery'>('pos');
-  const [posLoginUrl, setPosLoginUrl] = useState<string>('https://cafeqr-frontend.pages.dev/login/');
-  const [backendApiUrl, setBackendApiUrl] = useState<string>('https://api.cafeqr.in');
   const [checkoutPlan, setCheckoutPlan] = useState<PricingPlan | null>(null);
 
   // POS V2 Settle Order & Print Simulation State
@@ -160,6 +179,7 @@ function App() {
   const [receiptEjected, setReceiptEjected] = useState<boolean>(false);
 
   const handleSettleOrder = () => {
+    trackEvent('sandbox_settle_order', { method: settleMethod });
     setIsPrinting(true);
     setTimeout(() => {
       setIsPrinting(false);
@@ -176,26 +196,7 @@ function App() {
   };
 
   useEffect(() => {
-    setPosLoginUrl(getPosLoginUrl());
-    setBackendApiUrl(getBackendApiUrl());
-
-    const checkRoute = () => {
-      const hash = window.location.hash.toLowerCase();
-      const path = window.location.pathname.toLowerCase();
-      if (hash === '#terms' || path === '/terms') {
-        setCurrentView('terms');
-      } else {
-        setCurrentView('home');
-      }
-    };
-
-    checkRoute();
-    window.addEventListener('hashchange', checkRoute);
-    window.addEventListener('popstate', checkRoute);
-    return () => {
-      window.removeEventListener('hashchange', checkRoute);
-      window.removeEventListener('popstate', checkRoute);
-    };
+    initAnalytics();
   }, []);
 
   // Initialize Lenis Smooth Scroll
@@ -230,8 +231,12 @@ function App() {
     return (
       <Terms
         onBack={() => {
-          window.location.hash = '';
-          setCurrentView('home');
+          if (window.location.pathname.toLowerCase() === '/terms') {
+            window.history.pushState(null, '', '/');
+            window.dispatchEvent(new PopStateEvent('popstate'));
+          } else {
+            window.location.hash = '';
+          }
           window.scrollTo(0, 0);
         }}
         posLoginUrl={posLoginUrl}
@@ -266,12 +271,14 @@ function App() {
         <div className="flex items-center gap-4">
           <a
             href="#contact-demo"
+            onClick={() => trackEvent('cta_demo_click', { location: 'navbar' })}
             className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-zinc-900 bg-zinc-100 hover:bg-zinc-200/90 rounded-full border border-zinc-200 transition-colors"
           >
             Request Live Demo
           </a>
           <a
             href={posLoginUrl}
+            onClick={() => trackEvent('pos_login_click', { location: 'navbar' })}
             className="px-6 py-2.5 bg-zinc-900/90 backdrop-blur-md text-white rounded-full font-semibold hover:bg-zinc-800 transition-colors shadow-lg text-sm"
           >
             POS Login
@@ -285,7 +292,7 @@ function App() {
 
 
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="mb-6 px-4 py-1.5 bg-white/70 backdrop-blur-md border border-white/50 shadow-sm rounded-full text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5"
@@ -295,7 +302,7 @@ function App() {
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
             className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-extrabold tracking-tight leading-[1.1] text-zinc-900 drop-shadow-sm px-2"
@@ -305,7 +312,7 @@ function App() {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             className="mt-6 text-lg sm:text-xl md:text-2xl text-zinc-600 max-w-2xl mx-auto leading-relaxed drop-shadow-sm"
@@ -314,13 +321,14 @@ function App() {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
             className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5 pointer-events-auto w-full max-w-md mx-auto"
           >
             <a
               href="#contact-demo"
+              onClick={() => trackEvent('cta_demo_click', { location: 'hero' })}
               className="w-full sm:w-auto px-7 py-4 bg-primary hover:bg-orange-600 text-white rounded-full font-bold flex items-center justify-center gap-2 shadow-xl shadow-orange-500/25 hover:shadow-orange-500/35 transition-all text-sm cursor-pointer"
             >
               <span>Request Free Live Demo</span>
@@ -328,6 +336,7 @@ function App() {
             </a>
             <a
               href="#pricing"
+              onClick={() => trackEvent('cta_pricing_click', { location: 'hero' })}
               className="w-full sm:w-auto px-7 py-4 bg-white hover:bg-zinc-100 text-zinc-900 border border-zinc-200/90 rounded-full font-bold flex items-center justify-center gap-2 transition-all shadow-sm text-sm cursor-pointer"
             >
               See Pricing & Kits
@@ -476,7 +485,10 @@ function App() {
 
                 {/* CTA */}
                 <button
-                  onClick={() => setCheckoutPlan(plan)}
+                  onClick={() => {
+                    trackEvent('pricing_plan_selected', { plan_id: plan.id, price: plan.price });
+                    setCheckoutPlan(plan);
+                  }}
                   className={`w-full py-4 rounded-xl font-bold text-sm transition-all ${plan.highlight
                       ? 'bg-primary text-white hover:bg-orange-600 shadow-lg shadow-orange-500/30'
                       : 'bg-zinc-900 text-white hover:bg-zinc-800 shadow-md'
@@ -1055,9 +1067,10 @@ function App() {
                 </li>
                 <li>
                   <a
-                    href={typeof window !== 'undefined' && (window.location.hostname.includes('test') || window.location.hostname.includes('localhost')) ? 'https://cafe-test-qr-frontend.vercel.app/login' : 'https://cafeqr-frontend.pages.dev/login/'}
+                    href={posLoginUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackEvent('pos_login_click', { location: 'footer' })}
                     className="group flex items-center gap-2 text-zinc-600 hover:text-primary transition-colors"
                   >
                     <LogIn className="w-3.5 h-3.5 text-zinc-400 group-hover:text-primary transition-colors shrink-0" />
@@ -1110,7 +1123,6 @@ function App() {
                     onClick={(e) => {
                       e.preventDefault();
                       window.location.hash = 'terms';
-                      setCurrentView('terms');
                       window.scrollTo(0, 0);
                     }}
                     className="group flex items-center gap-2 text-zinc-600 hover:text-primary transition-colors"

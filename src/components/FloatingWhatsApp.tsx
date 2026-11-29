@@ -1,3 +1,5 @@
+import { trackEvent } from '../utils/analytics';
+
 export default function FloatingWhatsApp() {
   const whatsappUrl =
     "https://wa.me/917012120844?text=Hi%20CafeQR!%20I%20run%20a%20restaurant/cafe%20and%20would%20like%20a%20free%205-minute%20live%20demo%20and%20pricing%20details.";
@@ -8,6 +10,7 @@ export default function FloatingWhatsApp() {
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackEvent('whatsapp_demo_click', { location: 'floating_button' })}
         aria-label="Chat on WhatsApp for Free Live Demo"
         className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold p-3 sm:px-5 sm:py-3.5 rounded-full shadow-2xl shadow-emerald-700/50 hover:shadow-emerald-600/60 transition-all duration-300 hover:scale-105 active:scale-95 border-2 border-white/40"
       >
