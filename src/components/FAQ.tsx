@@ -4,12 +4,12 @@ import { ChevronDown } from 'lucide-react';
 
 const faqs = [
   {
-    q: "What's included in every plan?",
-    a: "Every kit includes the CafeQR POS 1-Year Core License: Fast POS Billing, Tableside QR Ordering, Live Staff Dashboard & Reports, Digital Menu, GST Invoicing, and free onboarding. Powerful ERP sachets (KOT Screen, Inventory ERP, CRM & Credit Ledger) can be added anytime directly from your dashboard."
+    q: "What's included in the Base Plan & what are the optional add-ons?",
+    a: "We use a Pay-Only-For-What-You-Need model. Every plan includes the Core Base License (Year 1 covers setup, onboarding & annual subscription): Advanced Billing, QR Ordering, Digital Menus & Quick-Commerce Delivery Integration — and Year 2+ renews at just ₹999/year with no setup fee again. Optional bolt-on modules can be added anytime: Kitchen Order Ticket (KOT) ₹499/yr, Credit Ledger (Udhaar) Tabs ₹499/yr, Customer CRM, Loyalty & WhatsApp Bill ₹999/yr, Barcode Scanning & Label Printing ₹999/yr, and Inventory, Purchase & Stock ERP ₹1,999/yr."
   },
   {
     q: "Do I need a specific printer?",
-    a: "Any 58mm (2-inch) or 80mm (3-inch) Bluetooth thermal printer works with CafeQR POS. Our Starter and Pro kits include a tested, compatible printer so you can start billing immediately."
+    a: "Any 58mm (2-inch) or 80mm (3-inch) Bluetooth, LAN, or USB thermal printer works with CafeQR POS. Our Starter and Pro kits include a tested, compatible printer so you can start billing immediately."
   },
   {
     q: "Who provides the printer warranty?",

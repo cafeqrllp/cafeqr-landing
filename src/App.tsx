@@ -64,15 +64,15 @@ const pricingPlans: PricingPlan[] = [
     name: 'Starter Kit',
     price: 4999,
     originalPrice: 5998,
-    printer: 'Hoin 58mm Bluetooth Printer',
+    printer: '58mm Bluetooth + LAN / USB Printer',
     printerSize: '2-inch',
     bestFor: 'Tea shops, juice stalls, food carts',
     features: [
-      'Portable 58mm Bluetooth Printer',
-      'CafeQR POS — 1 Year Core License',
-      'Billing, QR Ordering & Reports',
+      'Portable 58mm Bluetooth + LAN / USB Printer',
+      '1-yr Base Plan (Billing, QR Menu & Delivery)',
       'Free menu setup & onboarding',
-      'Optional ERP add-ons available',
+      'Year 2+ renewal just ₹999/year',
+      'Pay-only-for-what-you-need add-ons',
     ],
   },
   {
@@ -80,30 +80,30 @@ const pricingPlans: PricingPlan[] = [
     name: 'Pro Kit',
     price: 7999,
     originalPrice: 8898,
-    printer: 'SHREYANS 80mm Bluetooth Printer',
+    printer: '80mm Bluetooth + LAN / USB Printer',
     printerSize: '3-inch',
     badge: 'MOST POPULAR',
     bestFor: 'Restaurants, cafes, bakeries, grocery stores',
     highlight: true,
     features: [
-      'Professional 80mm Bluetooth Printer',
-      'CafeQR POS — 1 Year Core License',
-      'Billing, QR Ordering & Reports',
+      'Professional 80mm Bluetooth + LAN / USB Printer',
+      '1-yr Base Plan (Billing, QR Menu & Delivery)',
       'Free menu setup & onboarding',
-      'Priority support & ERP add-on options',
+      'Year 2+ renewal just ₹999/year',
+      'Priority support & bolt-on modules',
     ],
   },
   {
     id: 'SOFTWARE_ONLY',
     name: 'Software Only',
     price: 2499,
-    bestFor: 'Already have a Bluetooth printer?',
+    bestFor: 'Already have a printer or phone/PC?',
     features: [
-      'CafeQR POS — 1 Year Core License',
-      'Billing, QR Ordering & Reports',
+      '1-yr Base Plan (Billing, QR Menu & Delivery)',
+      'Advanced Billing & Digital Menus',
       'Free menu setup & onboarding',
-      'Standard renewal at ₹999/year',
-      'Optional ERP add-ons available',
+      'Year 2+ renewal just ₹999/year',
+      'Pay-only-for-what-you-need add-ons',
     ],
   },
 ];
@@ -112,7 +112,7 @@ const pricingPlans: PricingPlan[] = [
 
 const features = [
   { icon: Smartphone, title: 'Works on Any Device', desc: 'Android tablets, phones, or desktop browsers — your POS runs everywhere.', color: 'bg-blue-50 text-blue-600 border-blue-100/50' },
-  { icon: Printer, title: 'Bluetooth Printing', desc: 'Print receipts instantly via any Bluetooth thermal printer.', color: 'bg-emerald-50 text-emerald-600 border-emerald-100/50' },
+  { icon: Printer, title: 'Thermal Printing (BT / LAN / USB)', desc: 'Print receipts instantly via Bluetooth, LAN, or USB thermal printers.', color: 'bg-emerald-50 text-emerald-600 border-emerald-100/50' },
   { icon: BarChart3, title: 'Sales & Reports', desc: 'Daily, weekly, monthly sales analytics with export to Excel.', color: 'bg-violet-50 text-violet-600 border-violet-100/50' },
   { icon: UtensilsCrossed, title: 'Kitchen Display (KOT)', desc: 'Orders go straight to the kitchen screen — no more paper tickets.', color: 'bg-rose-50 text-rose-600 border-rose-100/50' },
   { icon: Truck, title: 'Online Delivery', desc: 'Accept delivery orders with your own branded customer website.', color: 'bg-amber-50 text-amber-600 border-amber-100/50' },
@@ -164,13 +164,22 @@ function getRouteSnapshot(): 'home' | 'terms' {
   return hash === '#terms' || path === '/terms' ? 'terms' : 'home';
 }
 
+function getPayPlanFromSearch(): PricingPlan | null {
+  if (typeof window === 'undefined') return null;
+  const payParam = new URLSearchParams(window.location.search).get('pay')?.trim().toUpperCase();
+  if (!payParam) return null;
+  return pricingPlans.find((p) => p.id === payParam) ?? null;
+}
+
 function App() {
   const currentView = useSyncExternalStore(subscribeRoute, getRouteSnapshot, () => 'home');
   const isClient = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const posLoginUrl = isClient ? getPosLoginUrl() : 'https://cafeqr-frontend.pages.dev/login/';
   const backendApiUrl = isClient ? getBackendApiUrl() : 'https://app.cafeqr.in';
   const [activeApp, setActiveApp] = useState<'pos' | 'delivery'>('pos');
-  const [checkoutPlan, setCheckoutPlan] = useState<PricingPlan | null>(null);
+  const [selectedCheckoutPlan, setSelectedCheckoutPlan] = useState<PricingPlan | null | undefined>(undefined);
+  const checkoutPlan = selectedCheckoutPlan !== undefined ? selectedCheckoutPlan : (isClient ? getPayPlanFromSearch() : null);
+  const setCheckoutPlan = setSelectedCheckoutPlan;
 
   // POS V2 Settle Order & Print Simulation State
   const [showSettleModal, setShowSettleModal] = useState<boolean>(false);
@@ -197,6 +206,15 @@ function App() {
 
   useEffect(() => {
     initAnalytics();
+    const deepLinkPlan = getPayPlanFromSearch();
+    if (deepLinkPlan) {
+      trackEvent('pricing_plan_selected', {
+        plan_id: deepLinkPlan.id,
+        price: deepLinkPlan.price,
+        currency: 'INR',
+        source: 'deep_link',
+      });
+    }
   }, []);
 
   // Initialize Lenis Smooth Scroll
@@ -317,7 +335,7 @@ function App() {
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             className="mt-6 text-lg sm:text-xl md:text-2xl text-zinc-600 max-w-2xl mx-auto leading-relaxed drop-shadow-sm"
           >
-            Get a ready-to-use POS system with a Bluetooth printer. All features included — billing, inventory, KOT, delivery, CRM, and more.
+            Get a ready-to-use POS system with a Bluetooth, LAN, or USB printer — Billing, QR Menu &amp; Online Delivery Base Plan included, plus optional add-ons like KOT, Inventory &amp; WhatsApp Bill.
           </motion.p>
 
           <motion.div
@@ -357,7 +375,7 @@ function App() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { step: '01', title: 'Choose Your Kit', desc: 'Pick a Starter or Pro kit with a Bluetooth printer, or get software only if you already have one.', icon: Package },
+              { step: '01', title: 'Choose Your Kit', desc: 'Pick a Starter or Pro kit with a Bluetooth, LAN, or USB printer, or get software only if you already have one.', icon: Package },
               { step: '02', title: 'We Set You Up', desc: 'Our team configures your menu, categories, and POS settings. You just share your details.', icon: Settings2 },
               { step: '03', title: 'Start Billing', desc: "Install the app, connect your printer, and start taking orders. It's that simple.", icon: Receipt },
             ].map((s, i) => (
@@ -518,7 +536,7 @@ function App() {
               Everything You Need to Run Your Business
             </h2>
             <p className="mt-4 text-zinc-600 text-lg font-medium">
-              All features included in every plan. No module upsells, ever.
+              Pay only for what you need. Every plan includes the Core Base Plan (Billing, QR Menu &amp; Online Delivery) — add KOT, Inventory ERP, CRM &amp; WhatsApp Bill anytime.
             </p>
           </div>
 

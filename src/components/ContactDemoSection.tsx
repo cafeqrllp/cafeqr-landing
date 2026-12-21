@@ -125,7 +125,7 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
             </h2>
 
             <p className="mt-4 text-base sm:text-lg text-zinc-600 leading-relaxed font-normal">
-              See how CafeQR runs on your counter with a wireless Bluetooth printer, your custom menu, and 100% offline billing safeguard.
+              See how CafeQR runs on your counter with a Bluetooth, LAN, or USB thermal printer, your custom menu, and 100% offline billing safeguard.
             </p>
 
             {/* What to Expect Numbered List */}

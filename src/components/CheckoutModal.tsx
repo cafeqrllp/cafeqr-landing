@@ -181,8 +181,14 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl }: Checkout
             }
 
             const verifyData = await verifyRes.json();
-            setOrderId(verifyData.data?.orderId || response.razorpay_payment_id);
-            trackEvent('checkout_payment_success', { plan_id: plan.id, price: plan.price });
+            const resolvedOrderId = verifyData.data?.orderId || response.razorpay_payment_id;
+            setOrderId(resolvedOrderId);
+            trackEvent('checkout_payment_success', {
+              plan_id: plan.id,
+              price: plan.price,
+              currency: 'INR',
+              order_id: resolvedOrderId,
+            });
             setSuccess(true);
           } catch (err: unknown) {
             const message = err instanceof Error ? err.message : '';
