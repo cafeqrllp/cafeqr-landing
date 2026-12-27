@@ -18,7 +18,10 @@ export default function Terms({ onBack, posLoginUrl }: TermsProps) {
             <ArrowLeft className="w-4 h-4" /> Back to Home
           </button>
           <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="Cafe QR Logo" className="w-8 h-8 object-contain rounded-md" />
+            <picture>
+              <source srcSet="/logo-sm.webp" type="image/webp" />
+              <img src="/logo.png" alt="Cafe QR Logo" width={32} height={31} className="w-8 h-8 object-contain rounded-md" />
+            </picture>
             <span className="text-base font-bold tracking-tight text-zinc-900">Cafe QR ERP</span>
           </div>
         </div>
@@ -57,10 +60,10 @@ export default function Terms({ onBack, posLoginUrl }: TermsProps) {
               <h3>Software License & Subscriptions</h3>
             </div>
             <p className="text-zinc-600 text-sm leading-relaxed">
-              CafeQR POS software is licensed on a yearly subscription basis. Each subscription grants a non-exclusive, non-transferable 1-year license to access the core POS features (Billing, Reports, Digital Menu, Tableside QR Ordering, and Account Management).
+              CafeQR POS software is licensed on a yearly subscription basis. Each subscription grants a non-exclusive, non-transferable 1-year license to access the core POS features (Billing, Reports, Digital Menu, Tableside QR Ordering, and Account Management). Domestic orders in India are billed in <strong>INR (₹)</strong> and international orders outside India are billed in <strong>USD ($)</strong> via Razorpay (International Cards &amp; PayPal).
             </p>
             <p className="text-zinc-600 text-sm leading-relaxed">
-              Optional ERP add-on sachets (Kitchen Order Tickets / KOT, Inventory & Purchase ERP, Customer CRM, and Credit Ledger) can be purchased as annual add-ons. Standard core renewal is available at <strong>₹999/year</strong>.
+              Optional ERP add-on sachets (Kitchen Order Tickets / KOT, Inventory &amp; Purchase ERP, Customer CRM, and Credit Ledger) can be purchased as annual add-ons. Standard core renewal is available at <strong>₹999/year</strong>.
             </p>
           </section>
 
@@ -103,10 +106,13 @@ export default function Terms({ onBack, posLoginUrl }: TermsProps) {
           <section className="space-y-3">
             <div className="flex items-center gap-3 text-zinc-900 font-bold text-lg border-b border-zinc-100 pb-2">
               <span className="w-7 h-7 rounded-xl bg-orange-100 text-primary flex items-center justify-center text-xs font-black">04</span>
-              <h3>Shipping, Delivery & Risk of Loss</h3>
+              <h3>Fulfillment, Shipping &amp; Risk of Loss</h3>
             </div>
             <p className="text-zinc-600 text-sm leading-relaxed">
-              Hardware orders are dispatched via courier services within 1 to 2 business days following payment confirmation. Estimated transit time across India is <strong>3 to 5 business days</strong>. Title and risk of loss pass to the customer upon handover to the courier carrier.
+              <strong>Digital Software Licenses:</strong> CafeQR POS workspaces and 1-year software credentials are provisioned automatically and delivered via email immediately upon successful payment worldwide.
+            </p>
+            <p className="text-zinc-600 text-sm leading-relaxed">
+              <strong>Physical Hardware Kits:</strong> Hardware orders are dispatched within 1 to 2 business days following payment confirmation. Estimated transit time across India is <strong>3 to 5 business days</strong>. International hardware shipments typically arrive within <strong>7 to 14 business days</strong> depending on destination courier routing and customs clearance. Title and risk of loss pass to the customer upon handover to the courier carrier.
             </p>
           </section>
 
@@ -125,10 +131,14 @@ export default function Terms({ onBack, posLoginUrl }: TermsProps) {
           <section className="space-y-3">
             <div className="flex items-center gap-3 text-zinc-900 font-bold text-lg border-b border-zinc-100 pb-2">
               <span className="w-7 h-7 rounded-xl bg-orange-100 text-primary flex items-center justify-center text-xs font-black">06</span>
-              <h3>Privacy & Information Use</h3>
+              <h3>Privacy Policy &amp; Payment Data Handling</h3>
             </div>
             <p className="text-zinc-600 text-sm leading-relaxed">
-              We collect customer details (Name, Phone number, Email address, and Shipping address) solely for order processing, courier delivery, support, and account onboarding. We do not sell or share personal information with third parties except as necessary to complete payment and shipping transactions.
+              CafeQR LLP collects customer information (Full Name, Business Name, Phone number, Email address, Country/Timezone, and Shipping address where applicable) solely for payment processing, POS workspace provisioning, courier delivery, customer support, and account security.
+            </p>
+            <p className="text-zinc-600 text-sm leading-relaxed">
+              All online card, UPI, and PayPal transactions are processed securely through encrypted payment gateways (Razorpay Software Pvt. Ltd. / PayPal). CafeQR LLP never stores raw card numbers or CVV credentials on its servers. We do not sell personal or restaurant data to third parties. To request data access, correction, or account deletion, email{' '}
+              <a href="mailto:support@cafeqr.in" className="text-primary font-semibold underline">support@cafeqr.in</a>.
             </p>
           </section>
 

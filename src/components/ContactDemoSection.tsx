@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   CheckCircle2,
@@ -36,6 +36,21 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [redirectSeconds, setRedirectSeconds] = useState(3);
+  const [autoRedirectCancelled, setAutoRedirectCancelled] = useState(false);
+  const demoUrl = posLoginUrl.replace(/\/login\/?$/, '/demo');
+
+  useEffect(() => {
+    if (!submitted || autoRedirectCancelled) return;
+    if (redirectSeconds <= 0) {
+      window.location.assign(demoUrl);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setRedirectSeconds((s) => s - 1);
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [submitted, autoRedirectCancelled, redirectSeconds, demoUrl]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,8 +69,9 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
       setError('Please enter your business or restaurant name.');
       return;
     }
-    if (!cleanPhone || cleanPhone.length < 10) {
-      setError('Please enter a valid 10-digit mobile number.');
+    const cleanPhoneDigits = cleanPhone.replace(/[^0-9]/g, '');
+    if (!cleanPhone || cleanPhoneDigits.length < 7 || cleanPhoneDigits.length > 15) {
+      setError('Please enter a valid mobile number (include country code if outside India).');
       return;
     }
     if (!cleanCity) {
@@ -88,11 +104,15 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
       }
 
       trackEvent('demo_form_submitted', { business_type: businessType });
+      setRedirectSeconds(3);
+      setAutoRedirectCancelled(false);
       setSubmitted(true);
     } catch (err: unknown) {
       console.warn('Backend lead submission issue, using fallback confirmation:', err);
       // Still show success so prospective business owners aren't blocked or frustrated
       trackEvent('demo_form_submitted', { business_type: businessType, fallback: true });
+      setRedirectSeconds(3);
+      setAutoRedirectCancelled(false);
       setSubmitted(true);
     } finally {
       setLoading(false);
@@ -107,6 +127,8 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
     setBusinessType('Cafe & QSR');
     setError('');
     setSubmitted(false);
+    setRedirectSeconds(3);
+    setAutoRedirectCancelled(false);
   };
 
   return (
@@ -175,7 +197,7 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Doorstep delivery across India in 3–5 business days</span>
+                <span>Doorstep delivery across India (3–5 days) & worldwide onboarding</span>
               </div>
             </div>
 
@@ -235,25 +257,53 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
                       </div>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <div className="flex flex-col items-center justify-center gap-3">
                       <a
-                        href={`https://wa.me/917012120844?text=Hi%20CafeQR!%20I%20just%20submitted%20a%20demo%20request%20for%20${encodeURIComponent(businessName)}%20(${encodeURIComponent(city)}).%20I%20would%20like%20a%20quick%20walkthrough.`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-full font-bold text-xs shadow-md transition-all hover:scale-105 active:scale-95"
+                        href={demoUrl}
+                        onClick={() => {
+                          setAutoRedirectCancelled(true);
+                          trackEvent('cta_demo_click', { location: 'post_form_redirect' });
+                        }}
+                        className="inline-flex items-center gap-2 px-7 py-3.5 bg-primary hover:bg-orange-600 text-white rounded-full font-bold text-sm shadow-lg shadow-orange-500/25 transition-all hover:scale-105 active:scale-95"
                       >
-                        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current shrink-0" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                        </svg>
-                        <span>Need Immediate Setup? Chat on WhatsApp</span>
+                        <span>Try Live Demo Now</span>
+                        <ArrowRight className="w-4 h-4" />
                       </a>
 
-                      <button
-                        onClick={resetForm}
-                        className="px-4 py-2.5 text-xs text-zinc-500 hover:text-zinc-800 font-semibold underline"
-                      >
-                        Submit another inquiry
-                      </button>
+                      {!autoRedirectCancelled && (
+                        <p className="text-xs text-zinc-500">
+                          Opening your Free Demo Account in <strong className="text-zinc-800">{redirectSeconds}s</strong>...{' '}
+                          <button
+                            type="button"
+                            onClick={() => setAutoRedirectCancelled(true)}
+                            className="text-primary font-semibold underline"
+                          >
+                            Stay here
+                          </button>
+                        </p>
+                      )}
+
+                      <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+                        <a
+                          href={`https://wa.me/917012120844?text=Hi%20CafeQR!%20I%20just%20submitted%20a%20demo%20request%20for%20${encodeURIComponent(businessName)}%20(${encodeURIComponent(city)}).%20I%20would%20like%20a%20quick%20walkthrough.`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setAutoRedirectCancelled(true)}
+                          className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-700 hover:bg-emerald-600 text-white rounded-full font-bold text-xs shadow-md transition-all hover:scale-105 active:scale-95"
+                        >
+                          <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current shrink-0" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                          </svg>
+                          <span>Need Immediate Setup? Chat on WhatsApp</span>
+                        </a>
+
+                        <button
+                          onClick={resetForm}
+                          className="px-4 py-2.5 text-xs text-zinc-500 hover:text-zinc-800 font-semibold underline"
+                        >
+                          Submit another inquiry
+                        </button>
+                      </div>
                     </div>
                   </motion.div>
                 ) : (
@@ -323,7 +373,7 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
                           required
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
-                          placeholder="e.g. 9876543210"
+                          placeholder="e.g. +960 7332764 or 9876543210"
                           className="w-full px-3.5 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm text-zinc-900 placeholder-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all font-medium"
                         />
                       </div>
@@ -331,14 +381,14 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
                       {/* City Field */}
                       <div>
                         <label className="block text-xs font-bold text-zinc-700 mb-1">
-                          City / Town <span className="text-rose-500">*</span>
+                          City / Location <span className="text-rose-500">*</span>
                         </label>
                         <input
                           type="text"
                           required
                           value={city}
                           onChange={(e) => setCity(e.target.value)}
-                          placeholder="e.g. Thrissur, Kerala"
+                          placeholder="e.g. Male, Maldives or Thrissur, Kerala"
                           className="w-full px-3.5 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm text-zinc-900 placeholder-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all font-medium"
                         />
                       </div>
@@ -347,7 +397,7 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
                     {/* Business Type 1-Tap Pills */}
                     <div className="pt-1">
                       <label className="block text-xs font-bold text-zinc-700 mb-2">
-                        Business Type <span className="text-zinc-400 font-normal">(Tap one)</span>
+                        Business Type <span className="text-zinc-600 font-normal">(Tap one)</span>
                       </label>
                       <div className="flex flex-wrap gap-2">
                         {businessTypes.map((type) => {
@@ -377,7 +427,7 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
                       <button
                         type="submit"
                         disabled={loading}
-                        className="w-full py-3.5 px-6 bg-primary hover:bg-orange-600 active:scale-[0.99] text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-500/25 transition-all cursor-pointer disabled:opacity-70"
+                        className="w-full py-3.5 px-6 bg-primary hover:bg-orange-800 active:scale-[0.99] text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-500/25 transition-all cursor-pointer disabled:opacity-70"
                       >
                         {loading ? (
                           <>

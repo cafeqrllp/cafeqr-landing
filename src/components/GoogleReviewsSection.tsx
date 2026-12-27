@@ -119,7 +119,7 @@ function ReviewCard({ review }: { review: RealReview }) {
               <Star key={idx} className="w-3.5 h-3.5 fill-amber-400" />
             ))}
           </div>
-          <span className="text-[10px] text-zinc-400 font-medium">{review.date}</span>
+          <span className="text-[10px] text-zinc-600 font-medium">{review.date}</span>
         </div>
         <p className="text-zinc-800 text-xs sm:text-[13px] leading-relaxed line-clamp-4 font-normal mb-3">
           "{review.quote}"
@@ -132,10 +132,10 @@ function ReviewCard({ review }: { review: RealReview }) {
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1">
-            <h4 className="text-xs font-bold text-zinc-900 truncate">{review.name}</h4>
-            <CheckCircle2 className="w-3 h-3 text-blue-500 shrink-0" />
+            <p className="text-xs font-bold text-zinc-900 truncate">{review.name}</p>
+            <CheckCircle2 className="w-3 h-3 text-blue-600 shrink-0" />
           </div>
-          <p className="text-[10px] text-zinc-500 truncate">{review.badge}</p>
+          <p className="text-[10px] text-zinc-600 truncate">{review.badge}</p>
         </div>
       </div>
     </div>
@@ -199,7 +199,7 @@ export default function GoogleReviewsSection() {
           <a
             href="#contact-demo"
             onClick={() => trackEvent('cta_demo_click', { location: 'reviews_section' })}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-primary hover:bg-orange-600 text-white text-xs sm:text-sm font-bold rounded-full shadow-md hover:shadow-lg transition-all hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-primary hover:bg-orange-800 text-white text-xs sm:text-sm font-bold rounded-full shadow-md hover:shadow-lg transition-all hover:scale-105 active:scale-95"
           >
             <span>Request Free Live Demo</span>
             <ChevronRight className="w-4 h-4" />
@@ -211,7 +211,7 @@ export default function GoogleReviewsSection() {
           >
             <ShoppingBag className="w-4 h-4 text-primary" />
             <span>View Hardware Kits (From ₹4,999)</span>
-            <ChevronRight className="w-3.5 h-3.5 text-zinc-400" />
+            <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
           </a>
         </div>
         <p className="text-[11px] sm:text-xs text-zinc-500 flex items-center gap-1.5 mt-1 font-medium">

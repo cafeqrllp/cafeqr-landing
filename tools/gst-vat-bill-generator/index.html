@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Free GST, VAT & Tax Invoice PDF Maker | CafeQR</title>
+  <meta name="description" content="Create and download real GST, VAT and normal invoice PDFs with logo upload, HSN codes and CGST/SGST splits. Free A4 and 80mm maker by CafeQR.">
+  <meta name="keywords" content="free gst invoice generator pdf, tax invoice maker with logo, vat invoice pdf generator, normal commercial invoice maker, cafe thermal receipt pdf">
+  <link rel="canonical" href="https://www.cafeqr.in/tools/gst-vat-bill-generator/">
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CafeQR POS ERP">
+  <meta property="og:url" content="https://www.cafeqr.in/tools/gst-vat-bill-generator/">
+  <meta property="og:title" content="Free GST, VAT & Tax Invoice PDF Maker | CafeQR">
+  <meta property="og:description" content="Create and download real GST, VAT & normal invoice PDFs with logo upload, HSN codes, CGST/SGST splits & custom fields.">
+  <meta property="og:image" content="https://www.cafeqr.in/logo.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="shortcut icon" href="/logo.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "CafeQR Free GST, VAT & Tax Invoice PDF Generator",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, Windows, macOS, Android, iOS",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "5.0",
+          "reviewCount": "48",
+          "bestRating": "5"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "CafeQR POS Software License",
+        "image": "https://www.cafeqr.in/software-license.png",
+        "description": "Automated GST, VAT and 0%-commission direct ordering POS software with instant PDF & ESC/POS thermal receipt generation.",
+        "sku": "CQR-TOOLS-INVOICE-PDF",
+        "brand": { "@type": "Brand", "name": "CafeQR" },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://www.cafeqr.in/#pricing",
+          "price": "32",
+          "priceCurrency": "USD",
+          "validFrom": "2026-01-01",
+          "priceValidUntil": "2027-12-31",
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "USD" },
+            "shippingDestination": [{ "@type": "DefinedRegion", "addressCountry": "US" }],
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "d" },
+              "transitTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "d" }
+            }
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+          }
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "5.0",
+          "reviewCount": "48",
+          "bestRating": "5"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.cafeqr.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Free Invoice PDF Maker", "item": "https://www.cafeqr.in/tools/gst-vat-bill-generator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this tool generate a real downloadable PDF invoice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! Clicking Download Real PDF builds and saves an actual formatted A4 or 80mm thermal PDF file directly in your browser using jsPDF, without printing website menus or headers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I upload my business logo and customize GST, VAT, or non-tax normal invoices?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Upload your PNG/JPG logo, pick your brand accent color, switch between TAX INVOICE (CGST+SGST, IGST, VAT, Sales Tax) and Normal Commercial Invoice, add HSN/SAC codes, seller/buyer Tax IDs, bank/UPI details, and signatory notes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+      #invoice-print-area {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      @page { margin: 12mm; }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <div class="no-print bg-orange-50 border-b border-orange-100 text-orange-800 text-center py-2 px-4 text-xs font-semibold">
+    Want invoices generated &amp; WhatsApped automatically for every order?
+    <a href="/#pricing" class="font-bold underline ml-1 text-orange-700">Launch CafeQR POS ($32/yr or ₹2,499) &rarr;</a>
+  </div>
+
+  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-6 py-3.5 flex items-center justify-between gap-4">
+    <a href="https://www.cafeqr.in/" class="flex items-center gap-2 text-slate-900 no-underline">
+      <img src="/logo.png" alt="CafeQR" class="h-9 w-auto rounded-md">
+      <span class="text-xl font-extrabold">Cafe<span class="text-orange-600">QR</span></span>
+    </a>
+    <div class="flex items-center gap-2.5">
+      <a href="/tools/aggregator-commission-calculator/" class="hidden sm:inline-block px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-bold text-slate-800 hover:bg-slate-50">
+        Commission Calculator
+      </a>
+      <a href="/#pricing" class="px-4 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold">
+        Start CafeQR POS
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
+    <section class="no-print text-center max-w-3xl mx-auto space-y-3">
+      <span class="inline-block bg-orange-100 text-orange-800 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+        Free International PDF Invoice Studio
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
+        Free GST, VAT &amp; Normal Invoice PDF Generator
+      </h1>
+      <p class="text-slate-600 text-sm sm:text-base">
+        Upload your business logo, customize Seller &amp; Buyer details, add HSN/SAC line items, toggle GST (CGST+SGST / IGST), UAE/UK VAT, or No-Tax invoices, and download a crisp PDF immediately.
+      </p>
+    </section>
+
+    <div id="invoice-tool-root"></div>
+
+    <section class="no-print max-w-4xl mx-auto pt-4 space-y-4">
+      <h2 class="text-2xl font-black text-center text-slate-900">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+        <details class="bg-white border border-slate-200 rounded-xl p-4" open>
+          <summary class="font-bold text-sm text-slate-900 cursor-pointer">Does this tool create a real downloadable PDF instead of a browser webpage print?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">Yes. Clicking <strong>Download Real PDF</strong> generates and downloads an actual vector PDF file powered by jsPDF with clean page margins, logo embedding, itemized tables, and tax splits — and Print mode hides all website headers automatically.</p>
+        </details>
+        <details class="bg-white border border-slate-200 rounded-xl p-4">
+          <summary class="font-bold text-sm text-slate-900 cursor-pointer">What fields make an invoice valid under international GST / VAT standards?</summary>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">Standard compliance requires your legal name, address, seller Tax ID (GSTIN, TRN, or VAT No.), sequential Invoice Number, Issue &amp; Due dates, Place of Supply, Buyer Bill-To details (with customer Tax ID for B2B credit), HSN/SAC codes, quantity, unit rate, itemized tax breakdown (CGST+SGST / IGST / VAT), and grand total.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="no-print bg-slate-900 text-slate-400 text-center py-8 px-4 text-xs">
+    <p>&copy; 2026 CafeQR POS Solutions. <a href="https://www.cafeqr.in/" class="text-white underline mx-1">Home</a> • <a href="/compare/small-business-pos/" class="text-white underline mx-1">Compare POS</a> • <a href="/tools/aggregator-commission-calculator/" class="text-white underline mx-1">Commission Calculator</a></p>
+  </footer>
+
+  <script type="module" src="/src/invoiceTool.tsx"></script>
+</body>
+
+</html>

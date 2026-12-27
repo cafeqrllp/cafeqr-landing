@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>POS Billing Software for Ice Cream Parlors & Dessert Cafes | CafeQR</title>
-  <meta name="description" content="Fast POS billing system for ice cream parlors, waffle bars, and dessert cafes. Manage scoop sizes, cone types, and custom toppings with 2-second counter billing.">
+  <title>Ice Cream Parlor & Dessert Cafe POS Software | CafeQR</title>
+  <meta name="description" content="Fast POS billing for ice cream parlors, waffle bars & dessert cafes. Scoop sizes, cone modifiers, extra toppings, and 2-second thermal receipt printing.">
   <meta name="keywords" content="ice cream parlor billing software, dessert cafe POS, waffle shop billing machine, scoop modifier POS, CafeQR dessert">
   <link rel="canonical" href="https://www.cafeqr.in/pos-for-ice-cream-dessert-parlors/">
   <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="CafeQR POS ERP">
   <meta property="og:url" content="https://www.cafeqr.in/pos-for-ice-cream-dessert-parlors/">
   <meta property="og:title" content="Best POS Billing Software for Ice Cream & Dessert Parlors | CafeQR">
-  <meta property="og:description" content="Fast POS billing system for ice cream parlors, waffle bars, and dessert cafes. Manage scoop sizes, cone types, and custom toppings with 2-second counter billing.">
+  <meta property="og:description" content="Fast POS billing for ice cream parlors, waffle bars & dessert cafes. Scoop sizes, cone modifiers, extra toppings, and 2-second thermal receipt printing.">
   <meta property="og:image" content="https://www.cafeqr.in/logo.png">
 
   <!-- Mobile & Icons -->
@@ -58,10 +58,29 @@
           "url": "https://www.cafeqr.in/pos-for-ice-cream-dessert-parlors/",
           "price": "4999",
           "priceCurrency": "INR",
+          "validFrom": "2026-01-01",
           "priceValidUntil": "2027-12-31",
           "itemCondition": "https://schema.org/NewCondition",
           "availability": "https://schema.org/InStock",
-          "seller": { "@type": "Organization", "name": "CafeQR POS" }
+          "seller": { "@type": "Organization", "name": "CafeQR POS" },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "INR" },
+            "shippingDestination": [{ "@type": "DefinedRegion", "addressCountry": "IN" }],
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "d" },
+              "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 4, "unitCode": "d" }
+            }
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "IN",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 7,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/FreeReturn"
+          }
         },
         "aggregateRating": {
           "@type": "AggregateRating",
@@ -369,7 +388,7 @@
 
   <header>
     <a href="https://www.cafeqr.in/" class="logo-group">
-      <img src="/logo.png" alt="CafeQR Logo">
+      <img src="/logo.png" alt="CafeQR Logo" width="37" height="36">
       <span class="logo-text">CafeQR</span>
     </a>
     <a href="https://wa.me/917012120844?text=Hi%20CafeQR!%20I%20want%20CafeQR%20POS%20for%20my%20Ice%20Cream%20%2F%20Dessert%20Parlor." target="_blank" class="nav-cta">WhatsApp Demo</a>
@@ -434,7 +453,7 @@
       <div class="showcase-info">
         <span class="badge" style="margin-bottom: 0.75rem;">LIVE THERMAL BILL PREVIEW</span>
         <h3>Built for the Real-World Operations of Ice Cream & Dessert Parlors</h3>
-        <p>No generic templates or rigid retail software. CafeQR is calibrated for fast counter turnover, instant Bluetooth printing, and zero internet downtime.</p>
+        <p>No generic templates or slow legacy software. CafeQR is calibrated for fast counter turnover, instant Bluetooth printing, and zero internet downtime.</p>
         <ul class="feature-check-list">
           <li>✓ 2-second wireless ESC/POS Bluetooth printing</li>
           <li>✓ Dynamic UPI QR code generated on every bill</li>
@@ -544,7 +563,7 @@
   </main>
 
   <footer>
-    <p>&copy; 2026 CafeQR. All rights reserved. • <a href="https://www.cafeqr.in/">Visit Homepage</a> • <a href="https://www.cafeqr.in/compare/">Compare POS Alternatives</a></p>
+    <p>&copy; 2026 CafeQR. All rights reserved. • <a href="https://www.cafeqr.in/">Visit Homepage</a> • <a href="/compare/small-business-pos/">Compare POS Systems</a> • <a href="/tools/aggregator-commission-calculator/">0% Commission Calculator</a> • <a href="/tools/gst-vat-bill-generator/">Free Bill Maker</a></p>
   </footer>
 
 </body>

@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>try{if(localStorage.getItem('cafeqr_promo_banner_dismissed'))document.documentElement.classList.add('promo-dismissed')}catch(e){}</script>
+    <style>html.promo-dismissed [data-promo-banner]{display:none!important}</style>
 
     <!-- SEO Primary Meta Tags -->
     <title>CafeQR | #1 POS Billing Software & Free Delivery App</title>
@@ -16,8 +18,12 @@
 
     <!-- Hreflang Language & Global Region Alternates -->
     <link rel="alternate" hreflang="en-in" href="https://www.cafeqr.in/" />
-    <link rel="alternate" hreflang="en-us" href="https://www.cafeqr.in/" />
-    <link rel="alternate" hreflang="en-ae" href="https://www.cafeqr.in/" />
+    <link rel="alternate" hreflang="en-gb" href="https://www.cafeqr.in/pos-billing-software-uk/" />
+    <link rel="alternate" hreflang="en-us" href="https://www.cafeqr.in/pos-billing-software-usa/" />
+    <link rel="alternate" hreflang="en-ae" href="https://www.cafeqr.in/pos-billing-software-dubai/" />
+    <link rel="alternate" hreflang="en-sg" href="https://www.cafeqr.in/pos-billing-software-singapore/" />
+    <link rel="alternate" hreflang="en-my" href="https://www.cafeqr.in/pos-billing-software-malaysia/" />
+    <link rel="alternate" hreflang="en-sa" href="https://www.cafeqr.in/pos-billing-software-saudi-arabia/" />
     <link rel="alternate" hreflang="x-default" href="https://www.cafeqr.in/" />
 
     <!-- GEO & Local Search Engine Tags -->
@@ -56,8 +62,6 @@
     <meta name="twitter:title" content="CafeQR — POS Billing Software & Store Builder" />
     <meta name="twitter:description" content="All-in-one POS billing software with integrated online delivery app for restaurants, bakeries, grocery, and fashion stores." />
     <meta name="twitter:image" content="https://www.cafeqr.in/logo.png" />
-
-    <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
 
     <!-- Schema.org JSON-LD Structured Data for Google Rich Snippets & AI Search Models (ChatGPT, Gemini, Perplexity, Copilot, Claude) -->
     <script type="application/ld+json">
@@ -179,6 +183,7 @@
             "url": "https://www.cafeqr.in/#pricing",
             "price": "4999",
             "priceCurrency": "INR",
+            "validFrom": "2026-01-01",
             "priceValidUntil": "2027-12-31",
             "itemCondition": "https://schema.org/NewCondition",
             "availability": "https://schema.org/InStock",
@@ -271,6 +276,7 @@
             "url": "https://www.cafeqr.in/#pricing",
             "price": "7999",
             "priceCurrency": "INR",
+            "validFrom": "2026-01-01",
             "priceValidUntil": "2027-12-31",
             "itemCondition": "https://schema.org/NewCondition",
             "availability": "https://schema.org/InStock",
@@ -290,7 +296,30 @@
                   "@type": "DefinedRegion",
                   "addressCountry": "IN"
                 }
-              ]
+              ],
+              "deliveryTime": {
+                "@type": "ShippingDeliveryTime",
+                "handlingTime": {
+                  "@type": "QuantitativeValue",
+                  "minValue": 0,
+                  "maxValue": 1,
+                  "unitCode": "d"
+                },
+                "transitTime": {
+                  "@type": "QuantitativeValue",
+                  "minValue": 2,
+                  "maxValue": 4,
+                  "unitCode": "d"
+                }
+              }
+            },
+            "hasMerchantReturnPolicy": {
+              "@type": "MerchantReturnPolicy",
+              "applicableCountry": "IN",
+              "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+              "merchantReturnDays": 7,
+              "returnMethod": "https://schema.org/ReturnByMail",
+              "returnFees": "https://schema.org/FreeReturn"
             }
           },
           "aggregateRating": {

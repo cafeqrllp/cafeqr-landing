@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Restaurant Delivery Commission Calculator | CafeQR</title>
+  <meta name="description" content="Calculate how much revenue your cafe or restaurant loses to Swiggy, Zomato, UberEats, DoorDash &amp; Deliveroo monthly — see 0% direct ordering savings.">
+  <meta name="keywords" content="restaurant commission calculator, swiggy zomato commission loss calculator, ubereats delivery profit calculator, 0 commission delivery roi">
+  <link rel="canonical" href="https://www.cafeqr.in/tools/aggregator-commission-calculator/">
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CafeQR POS ERP">
+  <meta property="og:url" content="https://www.cafeqr.in/tools/aggregator-commission-calculator/">
+  <meta property="og:title" content="Restaurant Delivery Commission Calculator | CafeQR">
+  <meta property="og:description" content="Calculate how much revenue your cafe or restaurant loses to Swiggy, Zomato, UberEats, DoorDash &amp; Deliveroo monthly — see 0% direct ordering savings.">
+  <meta property="og:image" content="https://www.cafeqr.in/logo.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Icons & Mobile -->
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="shortcut icon" href="/logo.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "How Much Do Delivery Apps Cost Your Restaurant?",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Android, Windows, Web, iOS",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "48",
+        "bestRating": "5"
+      }
+    },
+    {
+      "@type": "Product",
+      "name": "How Much Do Delivery Apps Cost Your Restaurant? — Global Software License",
+      "image": "https://www.cafeqr.in/software-license.png",
+      "description": "Calculate how much revenue your cafe or restaurant loses to Swiggy, Zomato, UberEats, DoorDash & Deliveroo monthly — see 0% direct ordering savings.",
+      "sku": "CQR-TOOLS-AGGREGATOR-COMMISSION-CALCULATOR",
+      "brand": {
+        "@type": "Brand",
+        "name": "CafeQR"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://www.cafeqr.in/tools/aggregator-commission-calculator/",
+        "price": "0",
+        "priceCurrency": "USD",
+        "validFrom": "2026-01-01",
+        "priceValidUntil": "2027-12-31",
+        "itemCondition": "https://schema.org/NewCondition",
+        "availability": "https://schema.org/InStock",
+        "shippingDetails": {
+          "@type": "OfferShippingDetails",
+          "shippingRate": {
+            "@type": "MonetaryAmount",
+            "value": "0",
+            "currency": "USD"
+          },
+          "shippingDestination": [
+            {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            }
+          ],
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 0,
+              "maxValue": 0,
+              "unitCode": "d"
+            },
+            "transitTime": {
+              "@type": "QuantitativeValue",
+              "minValue": 0,
+              "maxValue": 0,
+              "unitCode": "d"
+            }
+          }
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "US",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "48",
+        "bestRating": "5"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.cafeqr.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "How Much Do Delivery Apps Cost Your Restaurant?",
+          "item": "https://www.cafeqr.in/tools/aggregator-commission-calculator/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How accurate is the aggregator commission savings estimate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most marketplaces deduct 25% to 35% in commission, GST/VAT on commission, and ad boosts. CafeQR charges 0% per order, so even shifting 30%–50% of repeat regulars via QR inserts and table tents saves thousands every year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I own customer phone numbers on CafeQR direct delivery?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! Unlike marketplaces that hide buyer details, CafeQR gives you full customer order history so you can re-engage regulars on WhatsApp."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+    :root {
+      --primary: #F97316;
+      --primary-hover: #EA580C;
+      --zinc-900: #0F172A;
+      --zinc-800: #1E293B;
+      --zinc-600: #475569;
+      --zinc-500: #64748B;
+      --zinc-200: #E2E8F0;
+      --zinc-100: #F1F5F9;
+      --zinc-50: #F8FAFC;
+      --green-600: #16A34A;
+      --red-600: #DC2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--zinc-900);
+      background: var(--zinc-50);
+      -webkit-font-smoothing: antialiased;
+    }
+    .banner {
+      background: #FFF7ED;
+      border-bottom: 1px solid #FFEDD5;
+      color: #C2410C;
+      text-align: center;
+      padding: 0.55rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .banner a { color: #EA580C; font-weight: 700; margin-left: 0.5rem; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--zinc-200);
+      padding: 0.875rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .logo-wrap { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: inherit; }
+    .logo-img { height: 36px; width: auto; border-radius: 6px; }
+    .brand-name { font-size: 1.25rem; font-weight: 800; color: var(--zinc-900); }
+    .brand-highlight { color: var(--primary); }
+    .nav-actions { display: flex; align-items: center; gap: 0.65rem; }
+    .btn-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.55rem 1.05rem;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+    .btn-ghost {
+      border: 1px solid var(--zinc-200);
+      background: #fff;
+      color: var(--zinc-900);
+      padding: 0.52rem 0.95rem;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+    .hero {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 3.25rem 1.5rem 2rem;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #FFEDD5;
+      color: #C2410C;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 2.35rem;
+      font-weight: 900;
+      line-height: 1.18;
+      color: var(--zinc-900);
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--zinc-600);
+      max-width: 740px;
+      margin: 0 auto 2rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    .btn-primary {
+      background: #16A34A;
+      color: #fff;
+      padding: 0.9rem 1.65rem;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.28);
+    }
+    .btn-secondary {
+      background: var(--zinc-900);
+      color: #fff;
+      padding: 0.9rem 1.65rem;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .container { max-width: 1060px; margin: 0 auto 3.5rem; padding: 0 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.35rem; margin-bottom: 3rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; align-items: stretch; }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.6rem;
+      border: 1px solid var(--zinc-200);
+    }
+    .card h3 { font-size: 1.12rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--zinc-900); }
+    .card p { color: var(--zinc-600); font-size: 0.92rem; }
+    .section-title { font-size: 1.65rem; font-weight: 900; margin-bottom: 1.25rem; color: var(--zinc-900); text-align: center; }
+    .table-wrap {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid var(--zinc-200);
+      overflow-x: auto;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+      margin-bottom: 3rem;
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 1rem 1.25rem; border-bottom: 1px solid var(--zinc-200); font-size: 0.92rem; }
+    th { background: var(--zinc-100); font-weight: 800; color: var(--zinc-800); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    th.highlight { background: #FFF7ED; color: var(--primary-hover); border-bottom: 2px solid var(--primary); font-size: 0.95rem; text-transform: none; }
+    td.highlight { background: #FFFDF9; font-weight: 700; color: var(--zinc-900); }
+    .check { color: var(--green-600); font-weight: 800; }
+    .receipt-box {
+      background: #fff;
+      border: 2px dashed #CBD5E1;
+      border-radius: 14px;
+      padding: 1.5rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      max-width: 390px;
+      margin: 0 auto;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+    }
+    .r-head { text-align: center; border-bottom: 1px dashed #CBD5E1; padding-bottom: 0.75rem; margin-bottom: 0.75rem; }
+    .r-row { display: flex; justify-content: space-between; margin-bottom: 0.35rem; gap: 0.75rem; }
+    .r-total { border-top: 2px dashed #0F172A; margin-top: 0.75rem; padding-top: 0.65rem; font-weight: 800; font-size: 0.98rem; }
+    .r-badge { text-align: center; margin-top: 0.85rem; padding: 0.35rem; background: #DCFCE7; color: #166534; font-weight: 800; border-radius: 6px; font-size: 0.76rem; }
+    .pricing-box {
+      background: linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 100%);
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      padding: 2.25rem 1.5rem;
+      text-align: center;
+      margin: 2rem auto 3rem;
+    }
+    .price-val { font-size: 2.65rem; font-weight: 900; color: var(--zinc-900); margin: 0.5rem 0; }
+    .faq-section { max-width: 900px; margin: 2.5rem auto 3.5rem; }
+    .faq-section h2 { text-align: center; font-size: 1.65rem; font-weight: 900; margin-bottom: 1.5rem; }
+    details {
+      background: #fff;
+      border: 1px solid var(--zinc-200);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.85rem;
+    }
+    summary { font-weight: 700; cursor: pointer; font-size: 1rem; color: var(--zinc-900); }
+    details p { margin-top: 0.65rem; color: var(--zinc-600); font-size: 0.92rem; }
+    .cross-links {
+      background: #fff;
+      border: 1px solid var(--zinc-200);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .cross-links h3 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--zinc-500); margin-bottom: 0.85rem; }
+    .link-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .link-pills a {
+      background: var(--zinc-100);
+      color: var(--zinc-800);
+      text-decoration: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .link-pills a:hover { background: #FFEDD5; color: #C2410C; }
+    footer { background: var(--zinc-900); color: #94A3B8; text-align: center; padding: 2.25rem 1.5rem; font-size: 0.85rem; }
+    footer a { color: #fff; text-decoration: underline; margin: 0 0.35rem; }
+    @media (max-width: 640px) {
+      h1 { font-size: 1.75rem; }
+      .subtitle { font-size: 0.98rem; }
+      th, td { padding: 0.75rem; font-size: 0.84rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="banner">
+    Keep <strong>100% of direct order profits</strong> instead of losing 25%–35% to aggregators.
+    <a href="https://wa.me/917012120844?text=Hi%20CafeQR!%20I%20ran%20the%20Commission%20Savings%20Calculator%20and%20want%20to%20launch%20a%200%25%20commission%20delivery%20website." target="_blank" rel="noopener noreferrer">Launch Free Store &rarr;</a>
+  </div>
+
+  <header>
+    <a href="https://www.cafeqr.in/" class="logo-wrap">
+      <img src="/logo.png" alt="CafeQR" class="logo-img">
+      <span class="brand-name">Cafe<span class="brand-highlight">QR</span></span>
+    </a>
+    <div class="nav-actions">
+      <a href="/compare/small-business-pos/" class="btn-ghost">Compare POS</a>
+      <a href="/#pricing" class="btn-header">Start Now ($32/yr)</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge">Free Interactive ROI Tool</div>
+      <h1>How Much Do Delivery Apps Cost Your Restaurant?</h1>
+      <p class="subtitle">Select your currency and enter your monthly aggregator delivery volume to calculate how much annual profit you keep by shifting repeat customers to 0%-commission direct ordering.</p>
+      <div class="cta-row">
+        <a href="/#pricing" class="btn-secondary">Start Instant Software License ($32 USD / ₹2,499) &rarr;</a>
+        <a href="https://wa.me/917012120844?text=Hi%20CafeQR!%20I%20ran%20the%20Commission%20Savings%20Calculator%20and%20want%20to%20launch%20a%200%25%20commission%20delivery%20website." target="_blank" rel="noopener noreferrer" class="btn-primary">💬 Launch My 0% Store Demo</a>
+      </div>
+    </section>
+
+    <div class="container">
+      
+        <div class="card" style="margin-bottom:2.5rem;">
+          <div class="grid-2" style="margin-bottom:0; align-items:start;">
+            <div style="display:grid; gap:1rem;">
+              <label style="display:grid; gap:0.35rem; font-weight:700; font-size:0.9rem;">
+                Currency
+                <select id="calc-currency" style="padding:0.75rem; border:1px solid #CBD5E1; border-radius:10px; font-size:0.95rem; font-weight:600;">
+                  <option value="INR|₹|450|2499|300">India (INR ₹)</option>
+                  <option value="USD|$|28|32|250">United States (USD $)</option>
+                  <option value="GBP|£|24|32|250">United Kingdom (GBP £)</option>
+                  <option value="AED|AED |55|32|280">Dubai / UAE (AED)</option>
+                  <option value="SGD|S$|25|32|260">Singapore (SGD S$)</option>
+                  <option value="MYR|RM |32|32|280">Malaysia (MYR RM)</option>
+                  <option value="EUR|€|26|32|250">Europe (EUR €)</option>
+                </select>
+              </label>
+              <label style="display:grid; gap:0.35rem; font-weight:700; font-size:0.9rem;">
+                Monthly Marketplace Delivery Orders
+                <input id="calc-orders" type="number" min="10" max="50000" value="300" style="padding:0.75rem; border:1px solid #CBD5E1; border-radius:10px; font-size:0.95rem; font-weight:700;">
+              </label>
+              <label style="display:grid; gap:0.35rem; font-weight:700; font-size:0.9rem;">
+                Average Order Value
+                <input id="calc-aov" type="number" min="1" max="100000" value="450" style="padding:0.75rem; border:1px solid #CBD5E1; border-radius:10px; font-size:0.95rem; font-weight:700;">
+              </label>
+              <label style="display:grid; gap:0.35rem; font-weight:700; font-size:0.9rem;">
+                Marketplace Commission Cut (%): <span id="calc-pct-lbl" style="color:#EA580C;">30%</span>
+                <input id="calc-pct" type="range" min="15" max="40" value="30" style="accent-color:#F97316;">
+              </label>
+              <label style="display:grid; gap:0.35rem; font-weight:700; font-size:0.9rem;">
+                Repeat Customers Shifted to Direct QR Store (%): <span id="calc-shift-lbl" style="color:#16A34A;">40%</span>
+                <input id="calc-shift" type="range" min="10" max="100" value="40" style="accent-color:#16A34A;">
+              </label>
+            </div>
+
+            <div style="background:#0F172A; color:#fff; border-radius:16px; padding:1.75rem; display:grid; gap:1.1rem;">
+              <div style="font-size:0.8rem; font-weight:700; color:#FB923C; text-transform:uppercase; letter-spacing:0.05em;">Your Live Annual Profit Leak</div>
+              <div>
+                <div style="font-size:0.85rem; color:#CBD5E1;">Total Paid to Aggregators Every Year</div>
+                <div id="out-total-fee" style="font-size:2.1rem; font-weight:900; color:#FCA5A5;">₹4,86,000</div>
+              </div>
+              <div style="border-top:1px solid #334155; padding-top:1rem;">
+                <div style="font-size:0.85rem; color:#CBD5E1;">Annual Profit Saved with CafeQR Direct Store</div>
+                <div id="out-saved" style="font-size:2.35rem; font-weight:900; color:#4ADE80;">₹1,94,400</div>
+              </div>
+              <div style="background:#1E293B; border-radius:10px; padding:0.85rem; font-size:0.85rem; color:#E2E8F0;">
+                Monthly Direct Profit Recovered: <strong id="out-monthly" style="color:#fff;">₹16,200/mo</strong><br>
+                CafeQR 1-Year License Cost: <strong id="out-cost" style="color:#FB923C;">₹2,499/yr</strong>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:0.25rem;">
+                <a href="/#pricing" class="btn-header" style="flex:1; text-align:center; padding:0.85rem;">Stop Losing Margin &rarr;</a>
+                <button id="copy-roi-btn" type="button" style="background:#334155; color:#fff; border:none; border-radius:8px; padding:0.85rem 1rem; font-weight:700; cursor:pointer;">Copy Summary</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <script>
+          (function () {
+            const curEl = document.getElementById('calc-currency');
+            const ordersEl = document.getElementById('calc-orders');
+            const aovEl = document.getElementById('calc-aov');
+            const pctEl = document.getElementById('calc-pct');
+            const shiftEl = document.getElementById('calc-shift');
+            const copyBtn = document.getElementById('copy-roi-btn');
+
+            function fmt(num, code, sym) {
+              const locale = code === 'INR' ? 'en-IN' : 'en-US';
+              return sym + Math.round(num).toLocaleString(locale);
+            }
+
+            function recalc() {
+              const [code, sym, , planPrice] = curEl.value.split('|');
+              const orders = Math.max(0, Number(ordersEl.value) || 0);
+              const aov = Math.max(0, Number(aovEl.value) || 0);
+              const pct = Number(pctEl.value) || 30;
+              const shift = Number(shiftEl.value) || 40;
+              document.getElementById('calc-pct-lbl').textContent = pct + '%';
+              document.getElementById('calc-shift-lbl').textContent = shift + '%';
+
+              const annualFee = orders * aov * (pct / 100) * 12;
+              const annualSaved = annualFee * (shift / 100);
+              const monthlySaved = annualSaved / 12;
+
+              document.getElementById('out-total-fee').textContent = fmt(annualFee, code, sym);
+              document.getElementById('out-saved').textContent = fmt(annualSaved, code, sym);
+              document.getElementById('out-monthly').textContent = fmt(monthlySaved, code, sym) + '/mo';
+              document.getElementById('out-cost').textContent = code === 'INR' ? '₹2,499/yr' : '$' + planPrice + ' USD/yr';
+            }
+
+            curEl.addEventListener('change', () => {
+              const [, , defAov, , defOrders] = curEl.value.split('|');
+              aovEl.value = defAov;
+              ordersEl.value = defOrders;
+              recalc();
+            });
+            [ordersEl, aovEl, pctEl, shiftEl].forEach((el) => el.addEventListener('input', recalc));
+            copyBtn.addEventListener('click', () => {
+              const msg = 'CafeQR Savings Report: Marketplace loss ' + document.getElementById('out-total-fee').textContent + '/yr -> Recover ' + document.getElementById('out-saved').textContent + '/yr with 0% direct ordering (https://www.cafeqr.in/tools/aggregator-commission-calculator/)';
+              if (navigator.clipboard) navigator.clipboard.writeText(msg);
+              copyBtn.textContent = 'Copied!';
+              setTimeout(() => { copyBtn.textContent = 'Copy Summary'; }, 1600);
+            });
+            recalc();
+          })();
+        </script>
+      
+    <section class="faq-section">
+      <h2>Frequently Asked Questions</h2>
+      
+      <details>
+        <summary>How accurate is the aggregator commission savings estimate?</summary>
+        <p>Most marketplaces deduct 25% to 35% in commission, GST/VAT on commission, and ad boosts. CafeQR charges 0% per order, so even shifting 30%–50% of repeat regulars via QR inserts and table tents saves thousands every year.</p>
+      </details>
+      <details>
+        <summary>Do I own customer phone numbers on CafeQR direct delivery?</summary>
+        <p>Yes! Unlike marketplaces that hide buyer details, CafeQR gives you full customer order history so you can re-engage regulars on WhatsApp.</p>
+      </details>
+    </section>
+
+      <div class="cross-links">
+        <h3>Free CafeQR Growth Tools &amp; Global Comparisons</h3>
+        <div class="link-pills">
+          <a href="/tools/aggregator-commission-calculator/">0% Commission Savings Calculator</a>
+          <a href="/tools/gst-vat-bill-generator/">Free GST / VAT Bill Generator</a>
+          <a href="/compare/small-business-pos/">Small Business POS Comparison</a>
+          <a href="/vs/loyverse/">CafeQR vs Loyverse</a>
+          <a href="/vs/square/">CafeQR vs Square</a>
+          <a href="/vs/toast/">CafeQR vs Toast</a>
+          <a href="/vs/dotpe/">CafeQR vs DotPe</a>
+          <a href="/vs/petpooja/">CafeQR vs Petpooja</a>
+          <a href="/pos-billing-software-uk/">UK POS</a>
+          <a href="/pos-billing-software-usa/">USA POS</a>
+          <a href="/pos-billing-software-dubai/">Dubai UAE POS</a>
+          <a href="/pos-billing-software-singapore/">Singapore POS</a>
+          <a href="/pos-billing-software-malaysia/">Malaysia POS</a>
+          <a href="/pos-billing-software-saudi-arabia/">Saudi Arabia POS</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 CafeQR POS Solutions. <a href="https://www.cafeqr.in/">Home</a> • <a href="/compare/">Compare All</a> • <a href="/tools/aggregator-commission-calculator/">Commission Calculator</a> • <a href="/tools/gst-vat-bill-generator/">Free Bill Maker</a></p>
+  </footer>
+</body>
+</html>

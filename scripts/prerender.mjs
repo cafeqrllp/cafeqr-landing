@@ -14,23 +14,22 @@ const CLARITY_ID_PATTERN = /^[a-z0-9]+$/i;
 function buildAnalyticsHeadSnippet() {
   const gaId = (process.env.VITE_GA_MEASUREMENT_ID || '').trim();
   const clarityId = (process.env.VITE_CLARITY_PROJECT_ID || '').trim();
-  const snippets = [];
+  const parts = [];
 
   if (gaId && GA_ID_PATTERN.test(gaId)) {
-    snippets.push(
-      `  <script id="cafeqr-ga4-script" async src="https://www.googletagmanager.com/gtag/js?id=${gaId}"></script>`,
-      `  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');</script>`
+    parts.push(
+      `if(!d.getElementById('cafeqr-ga4-script')){w.dataLayer=w.dataLayer||[];function gtag(){w.dataLayer.push(arguments);}w.gtag=gtag;gtag('js',new Date());gtag('config','${gaId}');var gs=d.createElement('script');gs.id='cafeqr-ga4-script';gs.async=true;gs.src='https://www.googletagmanager.com/gtag/js?id=${gaId}';d.head.appendChild(gs);}`
     );
   }
 
   if (clarityId && CLARITY_ID_PATTERN.test(clarityId)) {
-    snippets.push(
-      `  <script id="cafeqr-clarity-script" async src="https://www.clarity.ms/tag/${clarityId}"></script>`,
-      `  <script>window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};</script>`
+    parts.push(
+      `if(!d.getElementById('cafeqr-clarity-script')){w.clarity=w.clarity||function(){(w.clarity.q=w.clarity.q||[]).push(arguments);};var cs=d.createElement('script');cs.id='cafeqr-clarity-script';cs.async=true;cs.src='https://www.clarity.ms/tag/${clarityId}';d.head.appendChild(cs);}`
     );
   }
 
-  return snippets.length > 0 ? `\n${snippets.join('\n')}\n` : '';
+  if (parts.length === 0) return '';
+  return `\n  <script>(function(w,d){var h=w.location.hostname.toLowerCase();if(h!=='www.cafeqr.in'&&h!=='cafeqr.in')return;${parts.join('')}})(window,document);</script>\n`;
 }
 
 function collectHtmlFiles(dir) {
