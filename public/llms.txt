@@ -64,8 +64,12 @@ It runs seamlessly on any Android smartphone, Android tablet, iPad, Windows PC, 
   Ultra-portable pocket battery thermal printer, 100% offline billing mode, high-contrast token numbers, and zero cabling requirements.
 - **Bluetooth Thermal Printer Setup Guide (https://www.cafeqr.in/bluetooth-thermal-printer-billing/):**
   Universal ESC/POS hardware guide for 58mm (2-inch) and 80mm (3-inch) wireless Bluetooth, USB, and WiFi thermal receipt printers.
-- **Retail, Grocery & Supermarkets:**
-  Barcode scanning support, loose grain/vegetable weight pricing, fast retail billing, and supplier purchase orders.
+- **Retail & Kirana General Stores (https://www.cafeqr.in/pos-for-retail-stores/):**
+  Barcode scanning checkout, customer credit ledger (Khata / Udhar) with WhatsApp payment links, supplier purchase orders, and GST HSN invoicing.
+- **Grocery Stores & Supermarkets (https://www.cafeqr.in/pos-for-grocery-supermarkets/):**
+  Combined packaged barcode scanning plus loose decimal weight (kg/gm) billing, shelf-life/expiry alerts, and 0%-commission local home delivery.
+- **Fashion, Apparel & Boutiques (https://www.cafeqr.in/pos-for-boutiques/):**
+  Multi-variant garment & footwear tracking (Size S/M/L/XL, Color), boutique VIP customer CRM, and multi-branch inventory sync.
 - **Kochi & Kerala Regional Hub (https://www.cafeqr.in/pos-billing-software-kochi/):**
   Kerala GST compliant billing, Malabar tea & snack counter fast billing, and local Malayalam/English support.
 - **Bangalore Specialty Cafe & QSR Hub (https://www.cafeqr.in/pos-billing-software-bangalore/):**
@@ -138,3 +142,20 @@ Business owners can connect directly on WhatsApp at **+91 7012120844** (https://
 - [Cloud Kitchens & Delivery Brands POS Software](https://www.cafeqr.in/pos-for-cloud-kitchens/): Stop bleeding 30% to Swiggy & Zomato. CafeQR gives cloud kitchens an all-in-one POS, multi-brand kitchen display (KOT), and a free customer delivery ordering website.
 - [Ice Cream & Dessert Parlors POS Software](https://www.cafeqr.in/pos-for-ice-cream-dessert-parlors/): Fast POS billing system for ice cream parlors, waffle bars, and dessert cafes. Manage scoop sizes, cone types, and custom toppings with 2-second counter billing.
 - [Pizzerias & Italian Cafes POS Software](https://www.cafeqr.in/pos-for-pizzerias/): Specialized POS billing software for pizza shops and Italian cafes. Half-and-half toppings, crust choices, multi-deck oven KOT tickets, and online ordering.
+
+---
+
+## 7. Global Expansion Hubs, Comparisons & Free Tools
+
+- [Compare POS Systems for Small Business (2026)](https://www.cafeqr.in/compare/small-business-pos/): Compare small business POS systems side-by-side: CafeQR ($32/yr) vs Square, Loyverse & Toast. Get 0% delivery ordering & offline billing.
+- [CafeQR vs Loyverse: Flat Pricing + Free Direct Delivery](https://www.cafeqr.in/vs/loyverse/): Compare CafeQR vs Loyverse POS. Skip paid monthly add-ons and get free 0%-commission online delivery, table QR menus & multi-kitchen KOT for $32/yr.
+- [CafeQR vs Square POS: Keep Your Processor & Save $700+/yr](https://www.cafeqr.in/vs/square/): Compare CafeQR vs Square POS for cafes & small businesses. Eliminate proprietary hardware lock-in & payment markups with $32/yr global POS software.
+- [CafeQR vs Toast: Skip Proprietary Hardware & Monthly Contracts](https://www.cafeqr.in/vs/toast/): Compare CafeQR vs Toast POS for cafes, pizzerias & small restaurants. Skip multi-year contracts & $69+/mo terminal fees with flat $32/yr POS.
+- [CafeQR vs Posist (Restroworks): Enterprise Speed at Transparent Pricing](https://www.cafeqr.in/vs/posist/): Compare CafeQR vs Posist (Restroworks). Multi-branch cloud POS, kitchen KOT, inventory ERP & 0% delivery storefront at flat ₹2,499/yr ($32 USD).
+- [United Kingdom POS Software](https://www.cafeqr.in/pos-billing-software-uk/): UK restaurant & coffee shop POS software with 20% VAT invoicing, table QR ordering, kitchen KOT & 0% commission delivery vs Deliveroo. Only $32 USD/yr.
+- [United States POS Software](https://www.cafeqr.in/pos-billing-software-usa/): Affordable US restaurant, cafe & food truck POS at $32/year. State sales tax, kitchen KOT, table QR ordering & 0% commission pickup vs DoorDash.
+- [Singapore POS Software](https://www.cafeqr.in/pos-billing-software-singapore/): Fast POS & QR ordering software for Singapore cafes, bakeries & hawker kiosks. 9% GST compliant, PayNow friendly & 0% GrabFood commissions at $32 USD/yr.
+- [Malaysia POS Software](https://www.cafeqr.in/pos-billing-software-malaysia/): Modern cafe, kopitiam & restaurant POS in Malaysia. SST billing, DuitNow QR friendly, kitchen KOT & 0% delivery vs GrabFood/foodpanda for $32 USD/yr.
+- [Saudi Arabia POS Software](https://www.cafeqr.in/pos-billing-software-saudi-arabia/): Fast POS software for Riyadh & Jeddah cafes, specialty coffee bars & restaurants. 15% VAT invoicing, kitchen KOT & 0% commission delivery at $32 USD/yr.
+- [How Much Do Delivery Apps Cost Your Restaurant?](https://www.cafeqr.in/tools/aggregator-commission-calculator/): Calculate how much revenue your cafe or restaurant loses to Swiggy, Zomato, UberEats, DoorDash & Deliveroo monthly — see 0% direct ordering savings.
+- [Free Cafe & Restaurant Thermal Bill + GST/VAT Generator](https://www.cafeqr.in/tools/gst-vat-bill-generator/): Free live 58mm/80mm cafe & restaurant thermal receipt & GST/VAT bill generator. Preview tax splits, print sample checks & automate billing with CafeQR.

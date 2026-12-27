@@ -6,6 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "indexnow": "node scripts/submit-indexnow.mjs",
+    "monitor": "node scripts/audit-site.mjs --save",
+    "monitor:fast": "node scripts/audit-site.mjs --skip-psi",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -15,6 +18,8 @@
     "@studio-freight/lenis": "^1.0.42",
     "clsx": "^2.1.1",
     "framer-motion": "^12.42.2",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
     "lucide-react": "^1.24.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",

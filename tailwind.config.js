@@ -10,7 +10,7 @@ export default {
         background: "var(--background)",
         foreground: "var(--foreground)",
         primary: {
-          DEFAULT: "#F97316", // Cafe QR Orange
+          DEFAULT: "#C2410C", // High-contrast WCAG AA Cafe QR Orange
           foreground: "#FFFFFF",
         }
       },
