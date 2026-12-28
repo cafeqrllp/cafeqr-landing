@@ -30,7 +30,10 @@ export const SITE_CONFIG = {
   },
   
   social: {
-    facebook: "https://www.facebook.com/cafeqr.in",
-    instagram: "https://www.instagram.com/cafeqr.in",
+    youtube: "https://www.youtube.com/@Cafe_QR",
+    instagram: "https://www.instagram.com/cafe_qr_/",
+    facebook: "https://www.facebook.com/profile.php?id=61582602114493",
+    threads: "https://www.threads.com/@cafe_qr_",
+    linkedin: "https://www.linkedin.com/company/cafe-qr/",
   }
 };
