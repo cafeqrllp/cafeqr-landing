@@ -551,7 +551,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
                 )}
                 <a
                   href={posLoginHref}
-                  className="w-full py-3.5 bg-primary hover:bg-orange-600 text-white font-bold rounded-xl text-sm transition-colors block text-center shadow-lg shadow-orange-500/20"
+                  className="w-full py-3.5 bg-[#EA580C] hover:bg-primary text-white font-bold rounded-xl text-sm transition-colors block text-center shadow-lg shadow-orange-500/20"
                 >
                   Go to POS Login →
                 </a>
@@ -809,7 +809,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
               <button
                 onClick={handlePayment}
                 disabled={loading}
-                className="w-full py-4 bg-primary hover:bg-orange-600 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold rounded-xl transition-all shadow-lg shadow-orange-500/20 flex items-center justify-center gap-2 text-sm"
+                className="w-full py-4 bg-[#EA580C] hover:bg-primary disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold rounded-xl transition-all shadow-lg shadow-orange-500/20 flex items-center justify-center gap-2 text-sm"
               >
                 {loading ? (
                   <><Loader2 className="w-4 h-4 animate-spin" /> Processing...</>

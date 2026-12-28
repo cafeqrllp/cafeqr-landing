@@ -8,7 +8,6 @@ import {
   Cake,
   Truck,
   ShoppingBag,
-  ExternalLink,
   ArrowRight
 } from 'lucide-react';
 import { trackEvent } from '../utils/analytics';
@@ -136,13 +135,13 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
   };
 
   return (
-    <section id="contact-demo" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/40 relative z-10 scroll-mt-20">
+    <section id="contact-demo" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-white/40 relative z-10 scroll-mt-20">
       <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
           
           {/* ── Left Column: Authority & Expectations (Square / Toast Model) ── */}
           <div className="lg:col-span-5 text-left">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-orange-100/80 border border-orange-200/80 rounded-full text-xs font-bold text-primary mb-5">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-orange-100/80 border border-orange-200/80 rounded-full text-xs font-bold text-[#EA580C] mb-5">
               <span>Direct Sales & Demo Consultation</span>
             </div>
 
@@ -151,7 +150,7 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
             </h2>
 
             <p className="mt-4 text-base sm:text-lg text-zinc-600 leading-relaxed font-normal">
-              See how CafeQR runs on your counter with a Bluetooth, LAN, or USB thermal printer, your custom menu, and 100% offline billing safeguard.
+              See how CafeQR runs on your counter with a Bluetooth, LAN, or USB thermal printer, your custom menu, and direct online ordering.
             </p>
 
             {/* What to Expect Numbered List */}
@@ -203,33 +202,6 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>Doorstep delivery across India (3–5 days) & worldwide onboarding</span>
               </div>
-            </div>
-
-            {/* Instant Self-Serve Sandbox Shortcut */}
-            <div className="mt-6">
-              <a
-                href={demoUrl}
-                onClick={() => trackEvent('cta_demo_click', { location: 'demo_section_skip_form' })}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white rounded-full text-xs font-bold shadow-sm transition-colors"
-              >
-                <span>Skip the form &amp; open Live Demo Account</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-
-            {/* Merchant Login Shortcut */}
-            <div className="mt-8 pt-6 border-t border-zinc-200/70">
-              <p className="text-xs text-zinc-500">
-                Already using CafeQR?{' '}
-                <a
-                  href={posLoginUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary font-bold hover:underline inline-flex items-center gap-1"
-                >
-                  Connect to POS Cloud Login <ExternalLink className="w-3 h-3" />
-                </a>
-              </p>
             </div>
           </div>
 
@@ -288,7 +260,7 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
                           setAutoRedirectCancelled(true);
                           trackEvent('cta_demo_click', { location: 'post_form_redirect' });
                         }}
-                        className="inline-flex items-center gap-2 px-7 py-3.5 bg-primary hover:bg-orange-600 text-white rounded-full font-bold text-sm shadow-lg shadow-orange-500/25 transition-all hover:scale-105 active:scale-95"
+                        className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#EA580C] hover:bg-primary text-white rounded-full font-bold text-sm shadow-lg shadow-orange-500/25 transition-all hover:scale-105 active:scale-95"
                       >
                         <span>Try Live Demo Now</span>
                         <ArrowRight className="w-4 h-4" />
@@ -365,7 +337,7 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
                           required
                           value={name}
                           onChange={(e) => setName(e.target.value)}
-                          placeholder="e.g. Riyas Mohammed"
+                          placeholder="Your name"
                           className="w-full px-3.5 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm text-zinc-900 placeholder-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all font-medium"
                         />
                       </div>
@@ -380,24 +352,24 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
                           required
                           value={businessName}
                           onChange={(e) => setBusinessName(e.target.value)}
-                          placeholder="e.g. Urban Roast Cafe"
+                          placeholder="Outlet name"
                           className="w-full px-3.5 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm text-zinc-900 placeholder-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all font-medium"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {/* Mobile Phone Field (No prefill) */}
+                      {/* Mobile Phone Field */}
                       <div>
                         <label className="block text-xs font-bold text-zinc-700 mb-1">
-                          Mobile Number <span className="text-rose-500">*</span>
+                          WhatsApp / Mobile (with country code) <span className="text-rose-500">*</span>
                         </label>
                         <input
                           type="tel"
                           required
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
-                          placeholder="e.g. +960 7332764 or 9876543210"
+                          placeholder="+91 98765 43210"
                           className="w-full px-3.5 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm text-zinc-900 placeholder-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all font-medium"
                         />
                       </div>
@@ -405,14 +377,14 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
                       {/* City Field */}
                       <div>
                         <label className="block text-xs font-bold text-zinc-700 mb-1">
-                          City / Location <span className="text-rose-500">*</span>
+                          City / Country <span className="text-rose-500">*</span>
                         </label>
                         <input
                           type="text"
                           required
                           value={city}
                           onChange={(e) => setCity(e.target.value)}
-                          placeholder="e.g. Male, Maldives or Thrissur, Kerala"
+                          placeholder="City"
                           className="w-full px-3.5 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm text-zinc-900 placeholder-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all font-medium"
                         />
                       </div>
@@ -434,7 +406,7 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
                               onClick={() => setBusinessType(type.id)}
                               className={`px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                                 isSelected
-                                  ? 'bg-primary text-white shadow-sm ring-2 ring-primary/20 scale-[1.02]'
+                                  ? 'bg-[#EA580C] text-white shadow-sm ring-2 ring-primary/20 scale-[1.02]'
                                   : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200/70 border border-zinc-200/60'
                               }`}
                             >
@@ -451,7 +423,7 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
                       <button
                         type="submit"
                         disabled={loading}
-                        className="w-full py-3.5 px-6 bg-primary hover:bg-orange-800 active:scale-[0.99] text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-500/25 transition-all cursor-pointer disabled:opacity-70"
+                        className="w-full py-3.5 px-6 bg-[#EA580C] hover:bg-primary active:scale-[0.99] text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-500/25 transition-all cursor-pointer disabled:opacity-70"
                       >
                         {loading ? (
                           <>
@@ -466,13 +438,13 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
                         )}
                       </button>
                       <p className="text-center text-xs text-zinc-600">
-                        Just exploring first?{' '}
+                        Just exploring?{' '}
                         <a
                           href={demoUrl}
                           onClick={() => trackEvent('cta_demo_click', { location: 'demo_form_skip_link' })}
-                          className="text-primary font-bold hover:underline"
+                          className="text-[#EA580C] font-bold hover:underline"
                         >
-                          Open Live Sandbox Demo &rarr;
+                          Open Live Demo &rarr;
                         </a>
                       </p>
                     </div>
