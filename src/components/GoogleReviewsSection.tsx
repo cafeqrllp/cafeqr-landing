@@ -199,7 +199,7 @@ export default function GoogleReviewsSection() {
           <a
             href="#contact-demo"
             onClick={() => trackEvent('cta_demo_click', { location: 'reviews_section' })}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-primary hover:bg-orange-800 text-white text-xs sm:text-sm font-bold rounded-full shadow-md hover:shadow-lg transition-all hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#EA580C] hover:bg-primary text-white text-xs sm:text-sm font-bold rounded-full shadow-md hover:shadow-lg transition-all hover:scale-105 active:scale-95"
           >
             <span>Request Free Live Demo</span>
             <ChevronRight className="w-4 h-4" />

@@ -169,7 +169,6 @@ function App() {
   const currentView = useSyncExternalStore(subscribeRoute, getRouteSnapshot, () => 'home');
   const isClient = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const posLoginUrl = isClient ? getPosLoginUrl() : 'https://pos.cafeqr.in/login/';
-  const demoUrl = posLoginUrl.replace(/\/login\/?$/, '/demo');
   const backendApiUrl = isClient ? getBackendApiUrl() : 'https://app.cafeqr.in';
   const [activeApp, setActiveApp] = useState<'pos' | 'delivery'>('pos');
   const [selectedCheckoutPlan, setSelectedCheckoutPlan] = useState<PricingPlan | null | undefined>(undefined);
@@ -311,7 +310,7 @@ function App() {
       <main>
 
       {/* ── Hero Section ───────────────────────────────────────────── */}
-      <section className="relative min-h-[90vh] flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 pt-12 pb-16">
+      <section className="relative pt-10 pb-12 sm:min-h-[82vh] sm:flex sm:flex-col sm:justify-center sm:items-center px-4 sm:px-6 lg:px-8 sm:pt-12 sm:pb-16">
         <div className="relative z-10 text-center max-w-4xl mx-auto pointer-events-none select-none flex flex-col items-center">
 
 
@@ -339,21 +338,24 @@ function App() {
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-            className="mt-6 text-lg sm:text-xl md:text-2xl text-zinc-600 max-w-2xl mx-auto leading-relaxed drop-shadow-sm"
+            className="mt-5 text-base sm:text-xl md:text-2xl text-zinc-600 max-w-2xl mx-auto leading-relaxed drop-shadow-sm"
           >
-            Integrated billing, QR ordering, digital menus &amp; delivery on your phone or PC — from ₹2,499 Yr-1 (₹999/yr renewal). Pay only for extra ERP modules if needed.
+            Billing, QR ordering &amp; direct delivery on any device — core from ₹2,499/yr ($32 global).
           </motion.p>
+          <p className="mt-1.5 text-xs sm:text-sm text-zinc-600 font-medium">
+            Optional ERP add-ons (KOT, Inventory, CRM) priced separately.
+          </p>
 
           <motion.div
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
-            className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5 pointer-events-auto w-full max-w-md mx-auto"
+            className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5 pointer-events-auto w-full max-w-md mx-auto"
           >
             <a
               href="#contact-demo"
               onClick={() => trackEvent('cta_demo_click', { location: 'hero' })}
-              className="w-full sm:w-auto px-7 py-4 bg-primary hover:bg-orange-800 text-white rounded-full font-bold flex items-center justify-center gap-2 shadow-xl shadow-orange-500/25 hover:shadow-orange-500/35 transition-all text-sm cursor-pointer"
+              className="w-full sm:w-auto px-7 py-4 bg-[#EA580C] hover:bg-primary text-white rounded-full font-bold flex items-center justify-center gap-2 shadow-xl shadow-orange-500/25 hover:shadow-orange-500/35 transition-all text-sm cursor-pointer"
             >
               <span>Request Free Live Demo</span>
               <ChevronRight className="w-4 h-4" />
@@ -368,30 +370,8 @@ function App() {
           </motion.div>
 
           <p className="mt-4 text-xs font-semibold text-zinc-600 pointer-events-auto">
-            ★ 5.0 Google Verified &nbsp;·&nbsp; 0% Commission Delivery &nbsp;·&nbsp; Works Offline &nbsp;·&nbsp; No Card Needed for Demo
+            ★ 5.0 Google &nbsp;·&nbsp; Any Thermal Printer &nbsp;·&nbsp; 0% Order Commission
           </p>
-
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-semibold text-zinc-600 pointer-events-auto">
-            <a
-              href={demoUrl}
-              onClick={() => trackEvent('cta_demo_click', { location: 'hero_instant_sandbox' })}
-              className="text-primary hover:underline font-bold underline-offset-4"
-            >
-              Try Instant POS Demo &rarr;
-            </a>
-            <span className="text-zinc-400" aria-hidden="true">•</span>
-            <a href="/compare/small-business-pos/" className="hover:text-primary transition-colors underline decoration-zinc-400 underline-offset-4">
-              Compare POS Systems
-            </a>
-            <span className="text-zinc-400" aria-hidden="true">•</span>
-            <a href="/tools/aggregator-commission-calculator/" className="hover:text-primary transition-colors underline decoration-zinc-400 underline-offset-4">
-              0% Commission Savings Calculator
-            </a>
-            <span className="text-zinc-400" aria-hidden="true">•</span>
-            <a href="/tools/gst-vat-bill-generator/" className="hover:text-primary transition-colors underline decoration-zinc-400 underline-offset-4">
-              Free Thermal Bill Maker
-            </a>
-          </div>
         </div>
       </section>
 
@@ -458,7 +438,7 @@ function App() {
                 onClick={() => setBillingCurrencyOverride('USD')}
                 className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                   billingCurrency === 'USD'
-                    ? 'bg-primary text-white shadow-xs'
+                    ? 'bg-[#EA580C] text-white shadow-xs'
                     : 'text-zinc-600 hover:text-zinc-900'
                 }`}
               >
@@ -482,7 +462,7 @@ function App() {
               >
                 {/* Badge */}
                 {plan.badge && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary text-white text-xs font-bold rounded-full shadow-lg shadow-orange-500/30 flex items-center gap-1.5">
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-[#EA580C] text-white text-xs font-bold rounded-full shadow-lg shadow-orange-500/30 flex items-center gap-1.5">
                     <Star className="w-3 h-3" /> {plan.badge}
                   </div>
                 )}
@@ -611,7 +591,7 @@ function App() {
                     setSelectedCheckoutPlan(plan);
                   }}
                   className={`w-full py-4 rounded-xl font-bold text-sm transition-all ${plan.highlight
-                      ? 'bg-primary text-white hover:bg-orange-800 shadow-lg shadow-orange-500/30'
+                      ? 'bg-[#EA580C] text-white hover:bg-primary shadow-lg shadow-orange-500/30'
                       : 'bg-zinc-900 text-white hover:bg-zinc-800 shadow-md'
                     }`}
                 >
@@ -920,7 +900,7 @@ function App() {
                               <button
                                 onClick={handleSettleOrder}
                                 disabled={isPrinting}
-                                className="w-full py-2.5 bg-primary hover:bg-orange-800 disabled:opacity-75 text-white font-bold rounded-xl text-[11px] flex items-center justify-center gap-1.5 shadow-md transition-all"
+                                className="w-full py-2.5 bg-[#EA580C] hover:bg-primary disabled:opacity-75 text-white font-bold rounded-xl text-[11px] flex items-center justify-center gap-1.5 shadow-md transition-all"
                               >
                                 {isPrinting ? (
                                   <>
@@ -983,7 +963,7 @@ function App() {
                             <div className="space-y-1.5 pt-1.5">
                               <button
                                 onClick={() => setShowSettleModal(true)}
-                                className="w-full py-2.5 bg-primary hover:bg-orange-800 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md transition-all active:scale-[0.98]"
+                                className="w-full py-2.5 bg-[#EA580C] hover:bg-primary text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md transition-all active:scale-[0.98]"
                               >
                                 <ShoppingBag className="w-3.5 h-3.5" /> Settle Order (₹600)
                               </button>
