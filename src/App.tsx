@@ -29,7 +29,6 @@ import {
 import CheckoutModal from './components/CheckoutModal';
 import FAQ from './components/FAQ';
 import Terms from './pages/Terms';
-import GooglePreferredSourceBanner from './components/GooglePreferredSourceBanner';
 import GoogleReviewsSection from './components/GoogleReviewsSection';
 import ContactDemoSection from './components/ContactDemoSection';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
@@ -264,9 +263,6 @@ function App() {
   return (
     <div className="relative min-h-screen bg-zinc-50 text-zinc-900 overflow-hidden font-sans">
 
-      {/* Google Preferred Source Banner */}
-      <GooglePreferredSourceBanner />
-
       {/* Navigation */}
       <nav className="sticky top-0 left-0 right-0 z-50 flex justify-between items-center p-4 lg:px-8 bg-white/75 backdrop-blur-2xl border-b border-white/40 shadow-[0_4px_30px_rgba(0,0,0,0.02)]">
         <div className="flex items-center gap-3">
@@ -282,9 +278,7 @@ function App() {
           <a href="#how-it-works" className="hover:text-primary transition-colors">How It Works</a>
           <a href="#pricing" className="hover:text-primary transition-colors">Pricing</a>
           <a href="#features" className="hover:text-primary transition-colors">Features</a>
-          <a href="#apps" className="hover:text-primary transition-colors">Live Demo</a>
           <a href="#reviews" className="hover:text-primary transition-colors">Reviews</a>
-          <a href="#contact-demo" className="hover:text-primary transition-colors text-primary font-bold">Book Demo</a>
           <a href="#faq" className="hover:text-primary transition-colors">FAQ</a>
         </div>
 
@@ -294,7 +288,7 @@ function App() {
             onClick={() => trackEvent('cta_demo_click', { location: 'navbar' })}
             className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-zinc-900 bg-zinc-100 hover:bg-zinc-200/90 rounded-full border border-zinc-200 transition-colors"
           >
-            Request Live Demo
+            Request Demo
           </a>
           <a
             href={posLoginUrl}
@@ -310,7 +304,7 @@ function App() {
       <main>
 
       {/* ── Hero Section ───────────────────────────────────────────── */}
-      <section className="relative pt-10 pb-12 sm:min-h-[82vh] sm:flex sm:flex-col sm:justify-center sm:items-center px-4 sm:px-6 lg:px-8 sm:pt-12 sm:pb-16">
+      <section className="relative pt-10 pb-12 sm:min-h-[76vh] sm:flex sm:flex-col sm:justify-center sm:items-center px-4 sm:px-6 lg:px-8 sm:pt-8 sm:pb-12">
         <div className="relative z-10 text-center max-w-4xl mx-auto pointer-events-none select-none flex flex-col items-center">
 
 
