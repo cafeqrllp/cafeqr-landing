@@ -25,6 +25,8 @@ import {
   Receipt,
   BatteryMedium,
   Sparkles,
+  Menu,
+  X,
 } from 'lucide-react';
 import CheckoutModal from './components/CheckoutModal';
 import FAQ from './components/FAQ';
@@ -170,6 +172,7 @@ function App() {
   const posLoginUrl = isClient ? getPosLoginUrl() : 'https://pos.cafeqr.in/login/';
   const backendApiUrl = isClient ? getBackendApiUrl() : 'https://app.cafeqr.in';
   const [activeApp, setActiveApp] = useState<'pos' | 'delivery'>('pos');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedCheckoutPlan, setSelectedCheckoutPlan] = useState<PricingPlan | null | undefined>(undefined);
   const checkoutPlan = selectedCheckoutPlan !== undefined ? selectedCheckoutPlan : (isClient ? getPayPlanFromSearch() : null);
   const [billingCurrencyOverride, setBillingCurrencyOverride] = useState<'INR' | 'USD' | null>(null);
@@ -264,40 +267,83 @@ function App() {
     <div className="relative min-h-screen bg-zinc-50 text-zinc-900 overflow-hidden font-sans">
 
       {/* Navigation */}
-      <nav className="sticky top-0 left-0 right-0 z-50 flex justify-between items-center p-4 lg:px-8 bg-white/75 backdrop-blur-2xl border-b border-white/40 shadow-[0_4px_30px_rgba(0,0,0,0.02)]">
-        <div className="flex items-center gap-3">
-          <picture>
-            <source srcSet="/logo-sm.webp" type="image/webp" />
-            <img src="/logo.png" alt="Cafe QR Logo" width={40} height={39} className="w-10 h-10 object-contain rounded-md" />
-          </picture>
-          <span className="text-xl font-bold tracking-tight text-zinc-900">Cafe QR ERP</span>
+      <nav className="sticky top-0 left-0 right-0 z-50 bg-white/75 backdrop-blur-2xl border-b border-white/40 shadow-[0_4px_30px_rgba(0,0,0,0.02)]">
+        <div className="flex justify-between items-center p-4 lg:px-8">
+          <div className="flex items-center gap-3">
+            <picture>
+              <source srcSet="/logo-sm.webp" type="image/webp" />
+              <img src="/logo.png" alt="Cafe QR Logo" width={40} height={39} className="w-10 h-10 object-contain rounded-md" />
+            </picture>
+            <span className="text-xl font-bold tracking-tight text-zinc-900">Cafe QR ERP</span>
+          </div>
+
+          {/* Desktop Navigation Anchors */}
+          <div className="hidden md:flex items-center gap-6 text-sm font-semibold text-zinc-600">
+            <a href="#how-it-works" className="hover:text-primary transition-colors">How It Works</a>
+            <a href="#pricing" className="hover:text-primary transition-colors">Pricing</a>
+            <a href="#features" className="hover:text-primary transition-colors">Features</a>
+            <a href="#reviews" className="hover:text-primary transition-colors">Reviews</a>
+            <a href="#faq" className="hover:text-primary transition-colors">FAQ</a>
+          </div>
+
+          <div className="flex items-center gap-2.5 sm:gap-4">
+            <a
+              href="#contact-demo"
+              onClick={() => trackEvent('cta_demo_click', { location: 'navbar' })}
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-zinc-900 bg-zinc-100 hover:bg-zinc-200/90 rounded-full border border-zinc-200 transition-colors"
+            >
+              Request Demo
+            </a>
+            <a
+              href={posLoginUrl}
+              onClick={() => trackEvent('pos_login_click', { location: 'navbar' })}
+              className="px-4 sm:px-6 py-2 sm:py-2.5 bg-zinc-900/90 backdrop-blur-md text-white rounded-full font-semibold hover:bg-zinc-800 transition-colors shadow-lg text-xs sm:text-sm"
+            >
+              POS Login
+            </a>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+              className="md:hidden p-2 rounded-full bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 border border-zinc-200/80 transition-colors"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
 
-        {/* Desktop Navigation Anchors */}
-        <div className="hidden md:flex items-center gap-6 text-sm font-semibold text-zinc-600">
-          <a href="#how-it-works" className="hover:text-primary transition-colors">How It Works</a>
-          <a href="#pricing" className="hover:text-primary transition-colors">Pricing</a>
-          <a href="#features" className="hover:text-primary transition-colors">Features</a>
-          <a href="#reviews" className="hover:text-primary transition-colors">Reviews</a>
-          <a href="#faq" className="hover:text-primary transition-colors">FAQ</a>
-        </div>
-
-        <div className="flex items-center gap-4">
-          <a
-            href="#contact-demo"
-            onClick={() => trackEvent('cta_demo_click', { location: 'navbar' })}
-            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-zinc-900 bg-zinc-100 hover:bg-zinc-200/90 rounded-full border border-zinc-200 transition-colors"
-          >
-            Request Demo
-          </a>
-          <a
-            href={posLoginUrl}
-            onClick={() => trackEvent('pos_login_click', { location: 'navbar' })}
-            className="px-6 py-2.5 bg-zinc-900/90 backdrop-blur-md text-white rounded-full font-semibold hover:bg-zinc-800 transition-colors shadow-lg text-sm"
-          >
-            POS Login
-          </a>
-        </div>
+        {/* Mobile Navigation Dropdown */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-zinc-200/70 bg-white/95 backdrop-blur-xl px-4 py-3 flex flex-col gap-1 text-sm font-semibold text-zinc-700 shadow-lg">
+            {[
+              { label: 'How It Works', href: '#how-it-works' },
+              { label: 'Pricing', href: '#pricing' },
+              { label: 'Features', href: '#features' },
+              { label: 'Reviews', href: '#reviews' },
+              { label: 'FAQ', href: '#faq' },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2.5 rounded-xl hover:bg-orange-50 hover:text-primary transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+            <a
+              href="#contact-demo"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                trackEvent('cta_demo_click', { location: 'mobile_menu' });
+              }}
+              className="mt-2 py-2.5 text-center rounded-xl bg-[#EA580C] hover:bg-primary text-white font-bold shadow-sm transition-colors"
+            >
+              Request Free Live Demo
+            </a>
+          </div>
+        )}
       </nav>
 
       {/* ── Main Content ───────────────────────────────────────────── */}
