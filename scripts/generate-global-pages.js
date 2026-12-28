@@ -97,9 +97,11 @@ function renderPageShell({
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:title" content="${escHtml(ogTitle || title)}">
   <meta property="og:description" content="${escHtml(description)}">
-  <meta property="og:image" content="https://www.cafeqr.in/logo.png">
+  <meta property="og:image" content="https://www.cafeqr.in/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.cafeqr.in/og-image.png">
 
   <!-- Icons & Mobile -->
   <link rel="icon" type="image/png" href="/logo.png">
@@ -366,22 +368,51 @@ function renderPageShell({
       ${faqHtml}
 
       <div class="cross-links">
-        <h3>Free CafeQR Growth Tools &amp; Global Comparisons</h3>
-        <div class="link-pills">
+        <h3>Industry Solutions</h3>
+        <div class="link-pills" style="margin-bottom:1rem;">
+          <a href="/pos-for-restaurants/">Restaurants</a>
+          <a href="/pos-for-cafes/">Cafes &amp; QSR</a>
+          <a href="/pos-for-tea-stalls-chai-cafes/">Tea Stalls &amp; Chai</a>
+          <a href="/pos-for-cloud-kitchens/">Cloud Kitchens</a>
+          <a href="/pos-for-bakeries/">Bakeries</a>
+          <a href="/pos-for-ice-cream-dessert-parlors/">Ice Cream &amp; Desserts</a>
+          <a href="/pos-for-pizzerias/">Pizzerias</a>
+          <a href="/pos-for-food-trucks/">Food Trucks</a>
+          <a href="/pos-for-retail-stores/">Retail &amp; Kirana</a>
+          <a href="/pos-for-grocery-supermarkets/">Grocery &amp; Supermarkets</a>
+          <a href="/pos-for-boutiques/">Fashion &amp; Boutiques</a>
+        </div>
+        <h3>Free CafeQR Growth Tools &amp; Comparisons</h3>
+        <div class="link-pills" style="margin-bottom:1rem;">
           <a href="/tools/aggregator-commission-calculator/">0% Commission Savings Calculator</a>
           <a href="/tools/gst-vat-bill-generator/">Free GST / VAT Bill Generator</a>
+          <a href="/bluetooth-thermal-printer-billing/">Bluetooth Printer Guide</a>
           <a href="/compare/small-business-pos/">Small Business POS Comparison</a>
+          <a href="/blog/best-pos-billing-software-2026/">Best POS Software 2027</a>
           <a href="/vs/loyverse/">CafeQR vs Loyverse</a>
           <a href="/vs/square/">CafeQR vs Square</a>
           <a href="/vs/toast/">CafeQR vs Toast</a>
           <a href="/vs/dotpe/">CafeQR vs DotPe</a>
           <a href="/vs/petpooja/">CafeQR vs Petpooja</a>
+          <a href="/vs/vyapar/">CafeQR vs Vyapar</a>
+          <a href="/vs/posist/">CafeQR vs Posist</a>
+        </div>
+        <h3>Global Hubs &amp; India Cities</h3>
+        <div class="link-pills">
           <a href="/pos-billing-software-uk/">UK POS</a>
           <a href="/pos-billing-software-usa/">USA POS</a>
           <a href="/pos-billing-software-dubai/">Dubai UAE POS</a>
           <a href="/pos-billing-software-singapore/">Singapore POS</a>
           <a href="/pos-billing-software-malaysia/">Malaysia POS</a>
           <a href="/pos-billing-software-saudi-arabia/">Saudi Arabia POS</a>
+          <a href="/pos-billing-software-kochi/">Kochi</a>
+          <a href="/pos-billing-software-bangalore/">Bangalore</a>
+          <a href="/pos-billing-software-calicut/">Calicut</a>
+          <a href="/pos-billing-software-mumbai/">Mumbai</a>
+          <a href="/pos-billing-software-chennai/">Chennai</a>
+          <a href="/pos-billing-software-hyderabad/">Hyderabad</a>
+          <a href="/pos-billing-software-delhi/">Delhi NCR</a>
+          <a href="/pos-billing-software-pune/">Pune</a>
         </div>
       </div>
     </div>
@@ -559,7 +590,8 @@ const countryPages = [
     badge: 'UK 20% VAT • Deliveroo Alternative',
     h1: 'Cafe & Restaurant EPOS Software in the UK ($32/yr)',
     subtitle: 'Built for independent coffee shops, gastropubs, bakeries, and takeaways in London, Manchester, Birmingham, and Edinburgh. Full 20% VAT invoicing, wireless receipt printing, and 0%-commission direct takeaway orders.',
-    bannerText: '🇬🇧 <strong>UK Hospitality Offer:</strong> Cut Deliveroo & UberEats commissions with your own direct store at <strong>$32 USD/yr</strong> (~£25/yr).',
+    bannerText: '🇬🇧 <strong>UK Hospitality Offer:</strong> Cut Deliveroo & UberEats commissions with your own direct store at <strong>$32 USD/yr</strong> (~£25 est., billed in USD).',
+    localPriceHint: '~£25/yr est., billed in USD via Razorpay',
     bannerCtaText: 'Claim UK License',
     primaryCtaText: 'WhatsApp Live UK Demo',
     waMessage: 'Hi CafeQR! I run a cafe/restaurant in the UK and want a demo of your EPOS & 0% delivery store.',
@@ -596,6 +628,7 @@ const countryPages = [
     h1: 'Affordable Cafe & Small Restaurant POS in the USA ($32/yr)',
     subtitle: 'Skip $60–$165/month POS contracts for your coffee shop, bakery, pizzeria, or food truck. Run fast counter checkout, state sales tax receipts, kitchen tickets, and commission-free direct pickup.',
     bannerText: '🇺🇸 <strong>US Independent Cafes:</strong> Save $700+/yr vs Square Plus & Toast. Launch your POS & 0% direct ordering for <strong>$32/yr</strong>.',
+    localPriceHint: '~$2.67/mo equivalent, billed yearly in USD',
     bannerCtaText: 'Activate Now',
     primaryCtaText: 'WhatsApp Live US Demo',
     waMessage: 'Hi CafeQR! I run a food business in the US and want to test CafeQR POS.',
@@ -631,7 +664,8 @@ const countryPages = [
     badge: 'UAE 5% FTA VAT • Talabat Alternative',
     h1: 'Restaurant & Cafe POS Billing Software in Dubai & UAE',
     subtitle: 'Built for cafes, cafeterias, cloud kitchens, and restaurants across Dubai, Abu Dhabi, and Sharjah. Full 5% FTA VAT & TRN invoices, kitchen KOT routing, and a 0%-commission delivery website.',
-    bannerText: '🇦🇪 <strong>UAE Cafes & Restaurants:</strong> 5% FTA VAT compliant invoicing + 0% Talabat/Deliveroo alternative at <strong>$32 USD/yr</strong>.',
+    bannerText: '🇦🇪 <strong>UAE Cafes & Restaurants:</strong> 5% FTA VAT compliant invoicing + 0% Talabat/Deliveroo alternative at <strong>$32 USD/yr</strong> (~AED 119 est., billed in USD).',
+    localPriceHint: '~AED 119/yr est., billed in USD via Razorpay',
     bannerCtaText: 'Get Live UAE Demo',
     primaryCtaText: 'WhatsApp Dubai Support',
     waMessage: 'Hi CafeQR! I want a live demo of CafeQR POS for my restaurant/cafe in Dubai UAE.',
@@ -667,7 +701,8 @@ const countryPages = [
     badge: 'Singapore 9% GST • GrabFood Alternative',
     h1: 'Cafe & F&B POS Billing Software in Singapore ($32/yr)',
     subtitle: 'Powering specialty coffee bars, bakeries, cloud kitchens, and hawker stalls across Singapore. Supports 9% GST, fast counter billing, QR self-ordering, and 0%-commission direct takeaway.',
-    bannerText: '🇸🇬 <strong>Singapore F&B Special:</strong> Replace high GrabFood & Deliveroo fees with 0% direct ordering for <strong>$32 USD/yr</strong> (~S$43/yr).',
+    bannerText: '🇸🇬 <strong>Singapore F&B Special:</strong> Replace high GrabFood & Deliveroo fees with 0% direct ordering for <strong>$32 USD/yr</strong> (~S$43 est., billed in USD).',
+    localPriceHint: '~S$43/yr est., billed in USD via Razorpay',
     bannerCtaText: 'Activate Global License',
     primaryCtaText: 'WhatsApp Live SG Demo',
     waMessage: 'Hi CafeQR! I run an F&B outlet in Singapore and want to try CafeQR POS.',
@@ -701,7 +736,8 @@ const countryPages = [
     badge: 'Malaysia F&B • SST & DuitNow Ready',
     h1: 'Cafe & Restaurant POS Software in Malaysia ($32/yr)',
     subtitle: 'Designed for Kuala Lumpur, Penang, and Johor Bahru specialty cafes, kopitiams, bakeries, and food trucks. Fast counter checkout, SST support, kitchen KOT, and 0%-commission direct ordering.',
-    bannerText: '🇲🇾 <strong>Malaysia F&B Owners:</strong> Stop losing margin to GrabFood & foodpanda. Start direct QR ordering for <strong>$32 USD/yr</strong>.',
+    bannerText: '🇲🇾 <strong>Malaysia F&B Owners:</strong> Stop losing margin to GrabFood & foodpanda. Start direct QR ordering for <strong>$32 USD/yr</strong> (~RM 140 est., billed in USD).',
+    localPriceHint: '~RM 140/yr est., billed in USD via Razorpay',
     bannerCtaText: 'Get Started Now',
     primaryCtaText: 'WhatsApp Live MY Demo',
     waMessage: 'Hi CafeQR! I run a cafe/restaurant in Malaysia and want a demo of CafeQR POS.',
@@ -735,7 +771,8 @@ const countryPages = [
     badge: 'KSA 15% VAT • Zero-Commission Store',
     h1: 'Cafe & Restaurant POS Software in Saudi Arabia ($32/yr)',
     subtitle: 'Built for fast-growing specialty coffee bars, juice shops, cloud kitchens, and restaurants in Riyadh, Jeddah, and Dammam. Full 15% VAT billing, station KOT tickets, and direct QR menus.',
-    bannerText: '🇸🇦 <strong>KSA Hospitality:</strong> Launch fast POS billing, 15% VAT invoices & 0% direct ordering at <strong>$32 USD/yr</strong>.',
+    bannerText: '🇸🇦 <strong>KSA Hospitality:</strong> Launch fast POS billing, 15% VAT invoices & 0% direct ordering at <strong>$32 USD/yr</strong> (~SAR 120 est., billed in USD).',
+    localPriceHint: '~SAR 120/yr est., billed in USD via Razorpay',
     bannerCtaText: 'Request Demo',
     primaryCtaText: 'WhatsApp Live KSA Demo',
     waMessage: 'Hi CafeQR! I run a cafe/restaurant in Saudi Arabia and want a demo of CafeQR POS.',
@@ -843,6 +880,7 @@ function buildCountryMainHtml(c) {
       <div class="badge">SELF-SERVE GLOBAL LICENSE</div>
       <h2>Start in 10 Minutes on Your Own Hardware</h2>
       <div class="price-val">$32 USD <span style="font-size: 1rem; color: var(--zinc-500); font-weight: 600;">/ year Software-Only</span></div>
+      ${c.localPriceHint ? `<p style="font-size: 0.88rem; color: var(--zinc-600); font-weight: 600; margin-bottom: 0.4rem;">(${escHtml(c.localPriceHint)})</p>` : ''}
       <p style="color: var(--green-600); font-weight: 700; margin-bottom: 1.25rem;">✓ Includes Free Remote Menu Setup + 0% Commission Ordering Store</p>
       <div class="cta-row">
         <a href="/#pricing" class="btn-secondary">Activate $32 USD License &rarr;</a>

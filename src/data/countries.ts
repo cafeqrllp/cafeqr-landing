@@ -114,6 +114,29 @@ export function isIndiaBrowserTimezone(): boolean {
   return detectBrowserCountryAndTimezone().isoCode === 'IN';
 }
 
+const APPROX_USD_RATES: Record<string, { rate: number; symbol: string }> = {
+  GBP: { rate: 0.79, symbol: '£' },
+  AED: { rate: 3.67, symbol: 'AED ' },
+  SAR: { rate: 3.75, symbol: 'SAR ' },
+  QAR: { rate: 3.64, symbol: 'QAR ' },
+  OMR: { rate: 0.385, symbol: 'OMR ' },
+  KWD: { rate: 0.31, symbol: 'KWD ' },
+  BHD: { rate: 0.377, symbol: 'BHD ' },
+  SGD: { rate: 1.35, symbol: 'S$' },
+  MYR: { rate: 4.4, symbol: 'RM ' },
+  EUR: { rate: 0.92, symbol: '€' },
+  AUD: { rate: 1.54, symbol: 'A$' },
+  CAD: { rate: 1.4, symbol: 'C$' },
+  MVR: { rate: 15.4, symbol: 'Rf ' },
+};
+
+export function formatApproxLocal(usdAmount: number, posCurrencyCode: string): string {
+  const entry = APPROX_USD_RATES[posCurrencyCode];
+  if (!entry) return '';
+  const est = Math.round(usdAmount * entry.rate);
+  return ` (approx. ${entry.symbol}${est} est.)`;
+}
+
 export function getDisplayPlanPrice(
   planId: string,
   inrPrice: number,

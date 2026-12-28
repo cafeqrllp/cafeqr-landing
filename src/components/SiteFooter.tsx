@@ -47,7 +47,7 @@ const PRODUCT_TOOLS_LINKS: FooterLink[] = [
   { label: '0% Commission Calculator', href: '/tools/aggregator-commission-calculator/' },
   { label: 'GST & VAT PDF Invoice Maker', href: '/tools/gst-vat-bill-generator/' },
   { label: 'All POS Comparisons', href: '/compare/' },
-  { label: 'Best POS Software 2026', href: '/blog/best-pos-billing-software-2026/' },
+  { label: 'Best POS Software 2027', href: '/blog/best-pos-billing-software-2026/' },
 ];
 
 const REGION_LINKS: FooterLink[] = [
