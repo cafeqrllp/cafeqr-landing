@@ -26,7 +26,7 @@ const businessTypes = [
   { id: 'Retail & Other', label: 'Retail / Other', icon: ShoppingBag },
 ];
 
-export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https://cafeqr-frontend.pages.dev/login/' }: ContactDemoSectionProps) {
+export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https://pos.cafeqr.in/login/' }: ContactDemoSectionProps) {
   const [name, setName] = useState('');
   const [businessName, setBusinessName] = useState('');
   const [phone, setPhone] = useState('');
@@ -36,6 +36,7 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [fallbackUsed, setFallbackUsed] = useState(false);
   const [redirectSeconds, setRedirectSeconds] = useState(3);
   const [autoRedirectCancelled, setAutoRedirectCancelled] = useState(false);
   const demoUrl = posLoginUrl.replace(/\/login\/?$/, '/demo');
@@ -104,13 +105,15 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
       }
 
       trackEvent('demo_form_submitted', { business_type: businessType });
+      setFallbackUsed(false);
       setRedirectSeconds(3);
       setAutoRedirectCancelled(false);
       setSubmitted(true);
     } catch (err: unknown) {
       console.warn('Backend lead submission issue, using fallback confirmation:', err);
-      // Still show success so prospective business owners aren't blocked or frustrated
+      // Do not block the demo redirect, but honestly let the owner know callback wasn't saved
       trackEvent('demo_form_submitted', { business_type: businessType, fallback: true });
+      setFallbackUsed(true);
       setRedirectSeconds(3);
       setAutoRedirectCancelled(false);
       setSubmitted(true);
@@ -127,6 +130,7 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
     setBusinessType('Cafe & QSR');
     setError('');
     setSubmitted(false);
+    setFallbackUsed(false);
     setRedirectSeconds(3);
     setAutoRedirectCancelled(false);
   };
@@ -201,6 +205,18 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
               </div>
             </div>
 
+            {/* Instant Self-Serve Sandbox Shortcut */}
+            <div className="mt-6">
+              <a
+                href={demoUrl}
+                onClick={() => trackEvent('cta_demo_click', { location: 'demo_section_skip_form' })}
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white rounded-full text-xs font-bold shadow-sm transition-colors"
+              >
+                <span>Skip the form &amp; open Live Demo Account</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+
             {/* Merchant Login Shortcut */}
             <div className="mt-8 pt-6 border-t border-zinc-200/70">
               <p className="text-xs text-zinc-500">
@@ -235,11 +251,19 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
                     </div>
 
                     <h3 className="text-2xl font-extrabold text-zinc-900 mb-2">
-                      Demo Request Received!
+                      {fallbackUsed ? 'Opening Your Free Demo!' : 'Demo Request Received!'}
                     </h3>
 
                     <p className="text-zinc-600 text-sm max-w-md mx-auto leading-relaxed mb-6">
-                      Thank you, <strong className="text-zinc-900">{name}</strong>! A CafeQR specialist will contact you at <strong className="text-zinc-900">{phone}</strong> shortly to arrange your live personalized demo.
+                      {fallbackUsed ? (
+                        <>
+                          We couldn&apos;t save your callback request automatically right now, so you can jump straight into the live demo below or tap <strong>Chat on WhatsApp</strong> so our team sets up <strong className="text-zinc-900">{businessName}</strong> immediately.
+                        </>
+                      ) : (
+                        <>
+                          Thank you, <strong className="text-zinc-900">{name}</strong>! A CafeQR specialist will contact you at <strong className="text-zinc-900">{phone}</strong> shortly to arrange your live personalized demo.
+                        </>
+                      )}
                     </p>
 
                     <div className="p-4 bg-zinc-50 border border-zinc-200/80 rounded-2xl max-w-sm mx-auto text-xs text-zinc-600 space-y-1 mb-6 text-left">
@@ -423,7 +447,7 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
                     </div>
 
                     {/* Submit Button */}
-                    <div className="pt-3">
+                    <div className="pt-3 space-y-2.5">
                       <button
                         type="submit"
                         disabled={loading}
@@ -441,6 +465,16 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
                           </>
                         )}
                       </button>
+                      <p className="text-center text-xs text-zinc-600">
+                        Just exploring first?{' '}
+                        <a
+                          href={demoUrl}
+                          onClick={() => trackEvent('cta_demo_click', { location: 'demo_form_skip_link' })}
+                          className="text-primary font-bold hover:underline"
+                        >
+                          Open Live Sandbox Demo &rarr;
+                        </a>
+                      </p>
                     </div>
                   </motion.form>
                 )}

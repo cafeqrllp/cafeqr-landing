@@ -560,6 +560,86 @@ const cities = [
   }
 ];
 
+// ── Deep Operator Playbook Builder (Concrete Math & Real Counter Workflows) ──
+function buildOperatorGuideHtml(item, isCity) {
+  const customGuides = {
+    'pos-for-tea-stalls-chai-cafes': `
+      <h2>Complete Tea Shop &amp; Chai Counter Billing Playbook</h2>
+      <p>A busy tea stall makes its margin on speed and volume, not complicated menus. At ₹15–₹25 per cutting chai or ₹40 per bun maska, losing even 15 seconds per customer writing paper chits or waiting for loose change shrinks your peak morning rush output by 20% to 30%.</p>
+      <h3>Real Peak-Hour Math: Paper Chits vs 2-Second Thermal Token</h3>
+      <ul>
+        <li><strong>Paper &amp; static standee:</strong> Cashier calls out total, checks customer phone screenshot, searches ₹10 coins, and forgets who already got samosas. One missed ₹60 order per hour costs <strong>₹18,000+/month</strong> across a 10-hour shift.</li>
+        <li><strong>CafeQR 58mm Bluetooth Kit (₹4,999):</strong> Two screen taps print a crisp numbered token with an exact dynamic UPI QR code. Cashiers never verify fake screenshots manually, and kitchen helpers prepare tokens in exact arrival order.</li>
+        <li><strong>Thermal roll economics:</strong> Standard 58mm thermal rolls cost ₹15–₹25 locally and print 250–350 short tea tokens per roll — under <strong>₹0.08 per bill</strong>.</li>
+      </ul>
+      <h3>Recommended 10-Minute Setup for Chai Cafes</h3>
+      <ul>
+        <li><strong>Top 12 Fast-Tap Grid:</strong> Put Masala Chai, Ginger Chai, Suleimani, Cold Coffee, Bun Maska, Samosa, Puff, and Vada Pav on Row 1 with bold photos so any helper operates the screen with zero typing.</li>
+        <li><strong>Dual UPI + Cash Shift Summary:</strong> Reconcile exact Cash in drawer vs UPI credits in 30 seconds at closing time so staff handover disputes disappear.</li>
+        <li><strong>100% Offline Safeguard:</strong> Basement corners and crowded bazaar spots lose mobile data constantly. CafeQR prints receipts locally offline and pushes sales totals to the owner's phone once signal returns.</li>
+      </ul>
+      <h3>3-Year Total Cost Comparison</h3>
+      <p>CafeQR Software Only is <strong>₹2,499 in Year 1</strong> and <strong>₹999/year from Year 2 onward</strong> (₹4,497 total over 3 years). Even with the 58mm Bluetooth thermal printer included at ₹4,999, you own the printer outright — saving ₹12,000–₹30,000+ compared to proprietary handheld POS terminals charging ₹800–₹1,500 every single month.</p>`,
+    'pos-for-cloud-kitchens': `
+      <h2>How Cloud Kitchens Reclaim 28% Aggregator Commissions</h2>
+      <p>On a ₹500 delivery order through Swiggy or Zomato, platform commission, GST on commission, payment charges, and mandatory ad boosts routinely erase <strong>₹140 to ₹165 per order</strong>. For a kitchen dispatching 25 orders a day, that equals <strong>₹1,05,000 to ₹1,23,000 leaving your bank account every single month</strong>.</p>
+      <h3>The Repeat-Buyer Direct Conversion Funnel</h3>
+      <ul>
+        <li><strong>Step 1 — Bag Insert QR:</strong> Drop a ₹2 printed sticker or flyer inside every aggregator parcel: <em>"Order direct next time on our store for 10% off — faster hot dispatch."</em></li>
+        <li><strong>Step 2 — Branded 0% Storefront:</strong> Every CafeQR plan includes a mobile-first ordering site under your brand name with UPI, Razorpay, and Cash on Delivery settling straight to your bank at <strong>0% platform commission</strong>.</li>
+        <li><strong>Step 3 — Multi-Brand KOT Hub:</strong> Run biryani, burgers, rolls, and dessert brands from one physical kitchen. Incoming orders route automatically to the right prep printer or station tablet with zero missed tickets.</li>
+        <li><strong>Step 4 — Owned WhatsApp Retention:</strong> Because CafeQR never masks customer phone numbers, you can message loyal Friday regulars directly with weekend combo offers instead of paying CPC ads on marketplace apps.</li>
+      </ul>
+      <h3>Hardware Checklist for High-Volume Delivery Desks</h3>
+      <p>Single-brand dark kitchens start fast with the <strong>₹4,999 58mm Bluetooth Kit</strong> or their existing Android tablet plus ₹2,499/yr software license. Multi-brand kitchens dispatching 80+ parcels/day upgrade to the <strong>₹7,999 Pro 80mm Auto-Cutter Kit</strong> so KOT slips and customer packing slips cut cleanly without tearing queues.</p>
+      <h3>3-Year Software Savings</h3>
+      <p>Shifting just <strong>30% of repeat orders</strong> on 300 monthly ₹450 bills saves over <strong>₹1.45 Lakh per year</strong> — while CafeQR costs ₹2,499 in Year 1 and ₹999/yr renewal. Test your exact numbers inside our <a href="/tools/aggregator-commission-calculator/" style="color:#C2410C;font-weight:700;">0% Commission Savings Calculator</a>.</p>`,
+    'pos-for-pizzerias': `
+      <h2>Pizzeria &amp; Italian Cafe Counter-to-Oven Playbook</h2>
+      <p>Pizza orders break generic billing apps because one single ticket can carry 12-inch vs 9-inch sizes, sourdough vs cheese-burst crusts, half-and-half toppings, extra dips, and garlic bread combos — all needing to hit the oven deck hot and error-free while drinks go separately to the cold bar.</p>
+      <h3>Eliminating Oven Mistakes During Friday Dinner Rush</h3>
+      <ul>
+        <li><strong>1-Tap Crust &amp; Split-Topping Modifiers:</strong> Staff tap <em>Size → Crust → Half 1 / Half 2</em> on visual buttons instead of scribbling sloppy notes on KOT paper slips. Zero wasted dough or remade pies.</li>
+        <li><strong>Station-Specific KOT Routing:</strong> Route pizzas and baked starters directly to the 80mm oven thermal printer while shakes, sodas, and iced teas print at the beverage counter.</li>
+        <li><strong>Combo &amp; Happy-Hour Pricing:</strong> Pre-configure buy-1-get-1 or family combo pricing once so weekend staff never apply wrong discounts manually.</li>
+      </ul>
+      <h3>Direct Pizza Delivery Economics (₹700 Ticket Example)</h3>
+      <p>On a ₹700 direct family pizza order, marketplace commissions consume <strong>₹196–₹210</strong>. Printing a direct-order QR sticker right on the pizza box lid moves neighborhood repeat families to your zero-commission CafeQR delivery store — saving <strong>₹196 on every single box</strong>. Plus, your counter keeps printing KOTs cleanly even if venue Wi-Fi drops mid-service.</p>
+      <h3>3-Year Cost &amp; Hardware Setup</h3>
+      <p>High-volume pizzerias pair the <strong>₹7,999 Pro 80mm Auto-Cutter Kit</strong> at the oven desk with any existing Android tablet or phone for floor servers. Software renews at just <strong>₹999/year after Year 1</strong> (₹32 USD/yr globally).</p>`,
+  };
+
+  if (customGuides[item.slug]) {
+    return customGuides[item.slug];
+  }
+
+  if (isCity) {
+    return `
+      <h2>Why ${item.name} Operators Choose CafeQR Over Legacy POS</h2>
+      <p>Running food and retail counters around ${item.neighborhoods} demands zero-lag checkout during peak hours, clean GST reporting, and dependable offline protection when broadband or mobile data flickers. CafeQR specializes in ${item.specialties} — replacing bulky ₹25,000+ desktop PCs with a clean Android, iPad, or Windows setup paired with universal ESC/POS thermal printers.</p>
+      <h3>Local Operational Advantage in ${item.name}</h3>
+      <ul>
+        <li><strong>Fast Deployment:</strong> ${item.localAdvantage}</li>
+        <li><strong>No Renewal Traps:</strong> ₹2,499 Year-1 software (or ₹4,999 complete with 58mm Bluetooth printer) and just <strong>₹999/year renewal from Year 2</strong> — saving ₹15,000+ annually compared to legacy AMC contracts.</li>
+        <li><strong>0% Commission Direct Ordering:</strong> Give loyal regulars in ${item.name} a branded ordering link with dynamic UPI settlement straight to your bank instead of losing 28% per bill to delivery aggregators.</li>
+        <li><strong>100% Offline Safeguard:</strong> Keep billing and printing thermal tokens even during sudden Wi-Fi outages; cloud reports sync automatically once connected.</li>
+      </ul>
+      <h3>Get Started in 3 Simple Steps</h3>
+      <p>1) Share your menu photos or Excel sheet on WhatsApp for free digitization. 2) Connect your existing 58mm/80mm printer or unbox the pre-tested CafeQR starter kit delivered in 2–4 business days. 3) Go live with CGST/SGST tax slabs and dynamic UPI QR receipts in under 15 minutes.</p>`;
+  }
+
+  return `
+      <h2>Operational Rollout &amp; Cost Breakdown for ${item.name}</h2>
+      <p>Generic accounting tools slow down peak queues and require costly add-ons just to print receipts or share digital catalogs. CafeQR puts counter billing, barcode/modifier workflows, GST invoicing, and a zero-commission direct ordering website inside one fast interface built to run on any Android phone, tablet, iPad, or Windows PC.</p>
+      <h3>30-Minute Setup &amp; Hardware Checklist</h3>
+      <ul>
+        <li><strong>Choose Your Counter Footprint:</strong> Use existing phones/PCs with the <strong>₹2,499 Year-1 Software License</strong>, pick the portable <strong>₹4,999 58mm Bluetooth Kit</strong> for compact desks, or select the <strong>₹7,999 Pro 80mm Auto-Cutter Kit</strong> for high-volume lanes.</li>
+        <li><strong>Free Menu / SKU Import:</strong> Send your item list, photos, or Excel sheet via WhatsApp — our team maps categories, taxes, variants, and pricing for free.</li>
+        <li><strong>Dynamic UPI &amp; Offline Protection:</strong> Every receipt prints exact payment totals with UPI QR while keeping 100% offline billing active during network drops.</li>
+        <li><strong>Low Long-Term TCO:</strong> Year 2+ software renewal is just <strong>₹999/year</strong> (about ₹2.7/day), with zero commission cuts on direct online orders.</li>
+      </ul>`;
+}
+
 // ── Master HTML Template Generator (Agency-Grade, International Standard) ──
 function generateCustomPageHtml(item, isCity) {
   const breadcrumbCategory = isCity ? 'Locations' : 'Solutions';
@@ -617,7 +697,11 @@ function generateCustomPageHtml(item, isCity) {
   <meta property="og:url" content="https://www.cafeqr.in/${item.slug}/">
   <meta property="og:title" content="${item.metaTitle}">
   <meta property="og:description" content="${item.metaDescription}">
-  <meta property="og:image" content="https://www.cafeqr.in/logo.png">
+  <meta property="og:image" content="https://www.cafeqr.in/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.cafeqr.in/og-image.png">
 
   <!-- Mobile & Icons -->
   <link rel="icon" type="image/png" href="/logo.png">
@@ -944,6 +1028,39 @@ function generateCustomPageHtml(item, isCity) {
     /* ── FAQ Accordion ─────────────────────────────────────────────────── */
     .faq-section { margin: 4rem 0; }
     .faq-section h2 { font-size: 1.75rem; font-weight: 900; margin-bottom: 1.5rem; text-align: center; }
+    .guide-section {
+      background: white;
+      border: 1px solid var(--zinc-200);
+      border-radius: 1.25rem;
+      padding: 2rem;
+      margin: 2.5rem 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    }
+    .guide-section h2 { font-size: 1.5rem; font-weight: 900; margin-bottom: 0.75rem; color: var(--zinc-900); }
+    .guide-section h3 { font-size: 1.1rem; font-weight: 800; margin: 1.25rem 0 0.45rem; color: var(--zinc-900); }
+    .guide-section p { color: var(--zinc-600); font-size: 0.94rem; line-height: 1.7; margin-bottom: 0.85rem; }
+    .guide-section ul { margin: 0.5rem 0 1rem 1.25rem; color: var(--zinc-700); font-size: 0.92rem; line-height: 1.65; }
+    .guide-section li { margin-bottom: 0.4rem; }
+    .mesh-box {
+      background: white;
+      border: 1px solid var(--zinc-200);
+      border-radius: 1.25rem;
+      padding: 1.75rem;
+      margin: 2.5rem 0 0;
+    }
+    .mesh-box h3 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--zinc-500); margin: 1rem 0 0.6rem; font-weight: 800; }
+    .mesh-box h3:first-child { margin-top: 0; }
+    .mesh-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .mesh-pills a {
+      background: var(--zinc-100);
+      color: var(--zinc-800);
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .mesh-pills a:hover { background: #FFEDD5; color: #C2410C; }
     details {
       background: white;
       border: 1px solid var(--zinc-200);
@@ -1112,6 +1229,11 @@ function generateCustomPageHtml(item, isCity) {
       </a>
     </div>
 
+    <!-- ── Operator Playbook & ROI Deep-Dive ───────────────────────────── -->
+    <section class="guide-section">
+      ${buildOperatorGuideHtml(item, isCity)}
+    </section>
+
     <!-- ── FAQ Accordion with Schema.org Rich Snippets ─────────────────── -->
     <section class="faq-section">
       <h2>Frequently Asked Questions</h2>
@@ -1121,6 +1243,56 @@ function generateCustomPageHtml(item, isCity) {
         <p>${f.a}</p>
       </details>`).join('')}
     </section>
+
+    <!-- ── Contextual Internal Link Mesh ───────────────────────────────── -->
+    <nav class="mesh-box" aria-label="Related CafeQR solutions and locations">
+      <h3>Related Industry Solutions</h3>
+      <div class="mesh-pills">
+        <a href="/pos-for-restaurants/">Restaurants</a>
+        <a href="/pos-for-cafes/">Cafes &amp; QSR</a>
+        <a href="/pos-for-tea-stalls-chai-cafes/">Tea Stalls &amp; Chai Cafes</a>
+        <a href="/pos-for-cloud-kitchens/">Cloud Kitchens</a>
+        <a href="/pos-for-bakeries/">Bakeries &amp; Cake Studios</a>
+        <a href="/pos-for-ice-cream-dessert-parlors/">Ice Cream &amp; Desserts</a>
+        <a href="/pos-for-pizzerias/">Pizzerias</a>
+        <a href="/pos-for-food-trucks/">Food Trucks</a>
+        <a href="/pos-for-retail-stores/">Retail &amp; Kirana</a>
+        <a href="/pos-for-grocery-supermarkets/">Grocery &amp; Supermarkets</a>
+        <a href="/pos-for-boutiques/">Fashion &amp; Boutiques</a>
+      </div>
+      <h3>Compare Alternatives &amp; Free Tools</h3>
+      <div class="mesh-pills">
+        <a href="/compare/small-business-pos/">Small Business POS Guide</a>
+        <a href="/vs/petpooja/">CafeQR vs Petpooja</a>
+        <a href="/vs/dotpe/">CafeQR vs DotPe</a>
+        <a href="/vs/vyapar/">CafeQR vs Vyapar</a>
+        <a href="/vs/posist/">CafeQR vs Posist</a>
+        <a href="/vs/loyverse/">CafeQR vs Loyverse</a>
+        <a href="/vs/square/">CafeQR vs Square</a>
+        <a href="/vs/toast/">CafeQR vs Toast</a>
+        <a href="/bluetooth-thermal-printer-billing/">Bluetooth Printer Guide</a>
+        <a href="/tools/aggregator-commission-calculator/">0% Commission Calculator</a>
+        <a href="/tools/gst-vat-bill-generator/">Free GST/VAT PDF Invoice Maker</a>
+        <a href="/blog/best-pos-billing-software-2026/">Best POS Software 2027</a>
+      </div>
+      <h3>India Cities &amp; Global Hubs</h3>
+      <div class="mesh-pills">
+        <a href="/pos-billing-software-kochi/">Kochi</a>
+        <a href="/pos-billing-software-bangalore/">Bangalore</a>
+        <a href="/pos-billing-software-calicut/">Calicut</a>
+        <a href="/pos-billing-software-mumbai/">Mumbai</a>
+        <a href="/pos-billing-software-chennai/">Chennai</a>
+        <a href="/pos-billing-software-hyderabad/">Hyderabad</a>
+        <a href="/pos-billing-software-delhi/">Delhi NCR</a>
+        <a href="/pos-billing-software-pune/">Pune</a>
+        <a href="/pos-billing-software-uk/">UK</a>
+        <a href="/pos-billing-software-usa/">USA</a>
+        <a href="/pos-billing-software-dubai/">Dubai UAE</a>
+        <a href="/pos-billing-software-singapore/">Singapore</a>
+        <a href="/pos-billing-software-malaysia/">Malaysia</a>
+        <a href="/pos-billing-software-saudi-arabia/">Saudi Arabia</a>
+      </div>
+    </nav>
   </main>
 
   <footer>

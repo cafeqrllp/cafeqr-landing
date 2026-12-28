@@ -169,6 +169,7 @@ function App() {
   const currentView = useSyncExternalStore(subscribeRoute, getRouteSnapshot, () => 'home');
   const isClient = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const posLoginUrl = isClient ? getPosLoginUrl() : 'https://pos.cafeqr.in/login/';
+  const demoUrl = posLoginUrl.replace(/\/login\/?$/, '/demo');
   const backendApiUrl = isClient ? getBackendApiUrl() : 'https://app.cafeqr.in';
   const [activeApp, setActiveApp] = useState<'pos' | 'delivery'>('pos');
   const [selectedCheckoutPlan, setSelectedCheckoutPlan] = useState<PricingPlan | null | undefined>(undefined);
@@ -366,7 +367,19 @@ function App() {
             </a>
           </motion.div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-semibold text-zinc-600 pointer-events-auto">
+          <p className="mt-4 text-xs font-semibold text-zinc-600 pointer-events-auto">
+            ★ 5.0 Google Verified &nbsp;·&nbsp; 0% Commission Delivery &nbsp;·&nbsp; Works Offline &nbsp;·&nbsp; No Card Needed for Demo
+          </p>
+
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-semibold text-zinc-600 pointer-events-auto">
+            <a
+              href={demoUrl}
+              onClick={() => trackEvent('cta_demo_click', { location: 'hero_instant_sandbox' })}
+              className="text-primary hover:underline font-bold underline-offset-4"
+            >
+              Try Instant POS Demo &rarr;
+            </a>
+            <span className="text-zinc-400" aria-hidden="true">•</span>
             <a href="/compare/small-business-pos/" className="hover:text-primary transition-colors underline decoration-zinc-400 underline-offset-4">
               Compare POS Systems
             </a>
@@ -536,33 +549,42 @@ function App() {
                 </p>
 
                 {/* Price */}
-                <div className="flex items-baseline gap-2 mb-6">
-                  {billingCurrency === 'USD' ? (
-                    <>
-                      <span className={`text-4xl font-extrabold ${plan.highlight ? 'text-white' : 'text-zinc-900'}`}>
-                        ${(USD_PLAN_PRICES[plan.id]?.price ?? 32)}
-                      </span>
-                      <span className={`text-xs font-bold uppercase ${plan.highlight ? 'text-zinc-300' : 'text-zinc-600'}`}>
-                        USD
-                      </span>
-                      {USD_PLAN_PRICES[plan.id]?.originalPrice && (
-                        <span className={`text-sm line-through ${plan.highlight ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                          ${USD_PLAN_PRICES[plan.id]?.originalPrice}
+                <div className="mb-6">
+                  <div className="flex items-baseline gap-2">
+                    {billingCurrency === 'USD' ? (
+                      <>
+                        <span className={`text-4xl font-extrabold ${plan.highlight ? 'text-white' : 'text-zinc-900'}`}>
+                          ${(USD_PLAN_PRICES[plan.id]?.price ?? 32)}
                         </span>
-                      )}
-                    </>
-                  ) : (
-                    <>
-                      <span className={`text-4xl font-extrabold ${plan.highlight ? 'text-white' : 'text-zinc-900'}`}>
-                        ₹{plan.price.toLocaleString('en-IN')}
-                      </span>
-                      {plan.originalPrice && (
-                        <span className={`text-sm line-through ${plan.highlight ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                          ₹{plan.originalPrice.toLocaleString('en-IN')}
+                        <span className={`text-xs font-bold uppercase ${plan.highlight ? 'text-zinc-300' : 'text-zinc-600'}`}>
+                          USD
                         </span>
-                      )}
-                    </>
-                  )}
+                        {USD_PLAN_PRICES[plan.id]?.originalPrice && (
+                          <span className={`text-sm line-through ${plan.highlight ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                            ${USD_PLAN_PRICES[plan.id]?.originalPrice}
+                          </span>
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        <span className={`text-4xl font-extrabold ${plan.highlight ? 'text-white' : 'text-zinc-900'}`}>
+                          ₹{plan.price.toLocaleString('en-IN')}
+                        </span>
+                        {plan.originalPrice && (
+                          <span className={`text-sm line-through ${plan.highlight ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                            ₹{plan.originalPrice.toLocaleString('en-IN')}
+                          </span>
+                        )}
+                      </>
+                    )}
+                  </div>
+                  <p className={`text-[11px] font-semibold mt-1 ${plan.highlight ? 'text-zinc-300' : 'text-zinc-600'}`}>
+                    {billingCurrency === 'USD'
+                      ? `≈ $${((USD_PLAN_PRICES[plan.id]?.price ?? 32) / 12).toFixed(2)}/mo equivalent · Zero commission`
+                      : plan.printer
+                        ? 'One-time printer cost · Year 2+ ₹999/yr (₹2.7/day)'
+                        : '≈ ₹6.8/day Year-1 · Year 2+ ₹999/yr (₹2.7/day)'}
+                  </p>
                 </div>
 
                 {/* Features */}
@@ -596,13 +618,13 @@ function App() {
                   Get Started
                 </button>
 
-                {/* Warranty note */}
-                {plan.printer && (
-                  <p className={`text-[10px] mt-3 text-center ${plan.highlight ? 'text-zinc-300' : 'text-zinc-600'}`}>
-                    <Shield className="w-3 h-3 inline mr-1" />
-                    Hardware warranty by manufacturer
-                  </p>
-                )}
+                {/* Warranty / Guarantee note */}
+                <p className={`text-[10px] mt-3 text-center ${plan.highlight ? 'text-zinc-300' : 'text-zinc-600'}`}>
+                  <Shield className="w-3 h-3 inline mr-1" />
+                  {plan.printer
+                    ? 'Hardware warranty by manufacturer • Free menu setup'
+                    : 'Instant email credentials • Zero per-order commission'}
+                </p>
               </motion.div>
             ))}
           </div>

@@ -16,9 +16,11 @@
   <meta property="og:url" content="https://www.cafeqr.in/tools/gst-vat-bill-generator/">
   <meta property="og:title" content="Free GST, VAT & Tax Invoice PDF Maker | CafeQR">
   <meta property="og:description" content="Create and download real GST, VAT & normal invoice PDFs with logo upload, HSN codes, CGST/SGST splits & custom fields.">
-  <meta property="og:image" content="https://www.cafeqr.in/logo.png">
+  <meta property="og:image" content="https://www.cafeqr.in/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.cafeqr.in/og-image.png">
 
   <!-- Icons -->
   <link rel="icon" type="image/png" href="/logo.png">
@@ -111,6 +113,30 @@
               "@type": "Answer",
               "text": "Yes. Upload your PNG/JPG logo, pick your brand accent color, switch between TAX INVOICE (CGST+SGST, IGST, VAT, Sales Tax) and Normal Commercial Invoice, add HSN/SAC codes, seller/buyer Tax IDs, bank/UPI details, and signatory notes."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "Which tax formats work in this free PDF invoice generator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It supports India GST (intra-state CGST+SGST split and inter-state IGST), UAE 5% FTA VAT with TRN, UK 20% VAT, Singapore 9% GST, Saudi Arabia 15% VAT, US State Sales Tax, and zero-tax normal commercial invoices or estimates."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I use A4 PDF or 80mm thermal receipt format?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use A4 PDF for B2B corporate catering, wholesale supply, GST input-tax credit bills, and formal email/WhatsApp quotes. Use 80mm thermal format for quick cafe, bakery, grocery, and retail walk-in receipts printed on ESC/POS rolls."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my invoice data stored on your server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your logo, customer names, tax IDs, and line items are processed locally in your browser to build the downloadable PDF — nothing is uploaded or saved to a third-party server."
+            }
           }
         ]
       }
@@ -171,18 +197,133 @@
 
     <div id="invoice-tool-root"></div>
 
-    <section class="no-print max-w-4xl mx-auto pt-4 space-y-4">
-      <h2 class="text-2xl font-black text-center text-slate-900">Frequently Asked Questions</h2>
-      <div class="space-y-3">
-        <details class="bg-white border border-slate-200 rounded-xl p-4" open>
-          <summary class="font-bold text-sm text-slate-900 cursor-pointer">Does this tool create a real downloadable PDF instead of a browser webpage print?</summary>
-          <p class="mt-2 text-xs sm:text-sm text-slate-600">Yes. Clicking <strong>Download Real PDF</strong> generates and downloads an actual vector PDF file powered by jsPDF with clean page margins, logo embedding, itemized tables, and tax splits — and Print mode hides all website headers automatically.</p>
-        </details>
-        <details class="bg-white border border-slate-200 rounded-xl p-4">
-          <summary class="font-bold text-sm text-slate-900 cursor-pointer">What fields make an invoice valid under international GST / VAT standards?</summary>
-          <p class="mt-2 text-xs sm:text-sm text-slate-600">Standard compliance requires your legal name, address, seller Tax ID (GSTIN, TRN, or VAT No.), sequential Invoice Number, Issue &amp; Due dates, Place of Supply, Buyer Bill-To details (with customer Tax ID for B2B credit), HSN/SAC codes, quantity, unit rate, itemized tax breakdown (CGST+SGST / IGST / VAT), and grand total.</p>
-        </details>
+    <section class="no-print max-w-5xl mx-auto pt-6 space-y-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4">
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900">How to Create a Compliant GST, VAT or Normal Invoice PDF</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Whether you run a cafe fulfilling corporate breakfast trays, a bakery accepting advance wedding cake deposits, a grocery distributor billing wholesale stock, or a freelance vendor sending an international receipt, every downloadable PDF built here runs <strong>100% locally in your browser</strong> with zero signup and zero watermark.
+        </p>
+        <ol class="list-decimal pl-5 space-y-2 text-sm text-slate-700">
+          <li><strong>Pick Document Mode &amp; Paper Size:</strong> Choose <em>TAX INVOICE</em> (for GST/VAT registered businesses), <em>Normal Invoice</em> (non-tax commercial receipts), or <em>Estimate/Quote</em>, and switch between formal <strong>A4 PDF</strong> and compact <strong>80mm thermal slip</strong>.</li>
+          <li><strong>Upload Your Logo &amp; Brand Color:</strong> Drop your PNG/JPG logo (recommended under 500 KB) and select an accent color matching your brand stationery.</li>
+          <li><strong>Enter Seller, Buyer &amp; Tax IDs:</strong> Add your registered business name, address, GSTIN / TRN / VAT number, sequential invoice number, Issue &amp; Due dates, Place of Supply, and buyer Tax ID if claiming B2B input tax credit.</li>
+          <li><strong>Add Itemized Line Rows &amp; Tax Slabs:</strong> Include HSN/SAC codes, quantities, unit rates, discounts, and exact tax percentages — totals, CGST+SGST splits, IGST, or flat VAT recalculate automatically.</li>
+          <li><strong>Add Payment Info &amp; Download PDF:</strong> Include UPI ID, bank account/IFSC/IBAN, terms, and authorized signatory notes, then click <strong>Download Real PDF</strong> to save a clean vector PDF ready for WhatsApp or email.</li>
+        </ol>
       </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4 overflow-x-auto">
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900">International Tax Invoice Compliance Checklist</h2>
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 bg-slate-50 text-slate-700 uppercase text-[11px]">
+              <th class="py-3 px-3 font-extrabold">Country / Region</th>
+              <th class="py-3 px-3 font-extrabold">Tax Label &amp; Typical Rate</th>
+              <th class="py-3 px-3 font-extrabold">Mandatory Seller ID</th>
+              <th class="py-3 px-3 font-extrabold">Key Receipt Rules</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr>
+              <td class="py-3 px-3 font-bold">India</td>
+              <td class="py-3 px-3">GST (5% F&amp;B / 12%–18% Goods)</td>
+              <td class="py-3 px-3">15-char GSTIN</td>
+              <td class="py-3 px-3">HSN/SAC code, Place of Supply, CGST+SGST or IGST split</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-3 font-bold">UAE (Dubai / Abu Dhabi)</td>
+              <td class="py-3 px-3">FTA VAT (5%)</td>
+              <td class="py-3 px-3">15-digit TRN</td>
+              <td class="py-3 px-3">&ldquo;Tax Invoice&rdquo; heading, VAT amount in AED, issue date</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-3 font-bold">United Kingdom</td>
+              <td class="py-3 px-3">UK VAT (20% standard)</td>
+              <td class="py-3 px-3">9-digit VAT Reg No.</td>
+              <td class="py-3 px-3">Net subtotal, VAT rate per line, total payable in GBP</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-3 font-bold">Singapore</td>
+              <td class="py-3 px-3">GST (9%)</td>
+              <td class="py-3 px-3">GST Reg No. / UEN</td>
+              <td class="py-3 px-3">Total excluding &amp; including 9% GST in SGD</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-3 font-bold">Saudi Arabia</td>
+              <td class="py-3 px-3">KSA VAT (15%)</td>
+              <td class="py-3 px-3">15-digit VAT ID</td>
+              <td class="py-3 px-3">Seller address, issue timestamp, tax breakdown in SAR</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-3 font-bold">United States</td>
+              <td class="py-3 px-3">State / City Sales Tax</td>
+              <td class="py-3 px-3">EIN / Sales Tax Permit</td>
+              <td class="py-3 px-3">Itemized taxable subtotal, local rate, net due in USD</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-2">
+          <h3 class="text-base font-extrabold text-slate-900">A4 PDF Invoice vs 80mm Thermal Receipt</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Use <strong>A4 PDF</strong> whenever customers need GST/VAT input credit, bank transfer terms, corporate catering approvals, or formal records. Use <strong>80mm thermal slips</strong> for high-speed walk-in coffee, bakery, grocery, and retail counters where 2-second printing keeps lines moving.
+          </p>
+        </div>
+        <div class="bg-orange-50 border border-orange-200 rounded-2xl p-5 space-y-2">
+          <h3 class="text-base font-extrabold text-orange-950">Stop Typing Manual Invoices After Rush Hour</h3>
+          <p class="text-xs sm:text-sm text-orange-900 leading-relaxed">
+            CafeQR POS automatically prints numbered GST/VAT thermal receipts, sends digital bills on WhatsApp, tracks daily cash vs UPI totals, and launches a 0%-commission direct delivery site — <strong>₹2,499/yr in India (₹999/yr renewal)</strong> or <strong>$32 USD/yr globally</strong>.
+          </p>
+          <a href="/#pricing" class="inline-block text-xs font-extrabold text-orange-700 underline pt-1">Explore CafeQR POS Plans &rarr;</a>
+        </div>
+      </div>
+
+      <div class="pt-2 space-y-4">
+        <h2 class="text-2xl font-black text-center text-slate-900">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          <details class="bg-white border border-slate-200 rounded-xl p-4" open>
+            <summary class="font-bold text-sm text-slate-900 cursor-pointer">Does this tool create a real downloadable PDF instead of a browser webpage print?</summary>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600">Yes. Clicking <strong>Download Real PDF</strong> generates and downloads an actual vector PDF file powered by jsPDF with clean page margins, logo embedding, itemized tables, and tax splits — and Print mode hides all website headers automatically.</p>
+          </details>
+          <details class="bg-white border border-slate-200 rounded-xl p-4">
+            <summary class="font-bold text-sm text-slate-900 cursor-pointer">What fields make an invoice valid under international GST / VAT standards?</summary>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600">Standard compliance requires your legal name, address, seller Tax ID (GSTIN, TRN, or VAT No.), sequential Invoice Number, Issue &amp; Due dates, Place of Supply, Buyer Bill-To details (with customer Tax ID for B2B credit), HSN/SAC codes, quantity, unit rate, itemized tax breakdown (CGST+SGST / IGST / VAT), and grand total.</p>
+          </details>
+          <details class="bg-white border border-slate-200 rounded-xl p-4">
+            <summary class="font-bold text-sm text-slate-900 cursor-pointer">Which tax formats work in this free PDF invoice generator?</summary>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600">India GST (intra-state CGST+SGST split and inter-state IGST), UAE 5% FTA VAT with TRN, UK 20% VAT, Singapore 9% GST, Saudi Arabia 15% VAT, US State Sales Tax, and non-tax commercial invoices or estimates.</p>
+          </details>
+          <details class="bg-white border border-slate-200 rounded-xl p-4">
+            <summary class="font-bold text-sm text-slate-900 cursor-pointer">Is my invoice data stored on your server?</summary>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600">No. All logo embedding, tax calculations, and PDF generation run directly inside your browser — nothing is uploaded or saved remotely.</p>
+          </details>
+        </div>
+      </div>
+
+      <nav class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3" aria-label="Related CafeQR tools and solutions">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">More Free Tools, Comparisons &amp; POS Solutions</div>
+        <div class="flex flex-wrap gap-2 text-xs font-semibold">
+          <a href="/tools/aggregator-commission-calculator/" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 hover:bg-orange-100 hover:text-orange-800">0% Commission Calculator</a>
+          <a href="/compare/small-business-pos/" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 hover:bg-orange-100 hover:text-orange-800">Small Business POS Guide</a>
+          <a href="/bluetooth-thermal-printer-billing/" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 hover:bg-orange-100 hover:text-orange-800">Bluetooth Printer Guide</a>
+          <a href="/pos-for-restaurants/" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 hover:bg-orange-100 hover:text-orange-800">Restaurant POS</a>
+          <a href="/pos-for-cafes/" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 hover:bg-orange-100 hover:text-orange-800">Cafe POS</a>
+          <a href="/pos-for-tea-stalls-chai-cafes/" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 hover:bg-orange-100 hover:text-orange-800">Tea Stall POS</a>
+          <a href="/pos-for-cloud-kitchens/" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 hover:bg-orange-100 hover:text-orange-800">Cloud Kitchen POS</a>
+          <a href="/pos-for-bakeries/" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 hover:bg-orange-100 hover:text-orange-800">Bakery POS</a>
+          <a href="/pos-for-retail-stores/" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 hover:bg-orange-100 hover:text-orange-800">Retail &amp; Kirana POS</a>
+          <a href="/pos-for-grocery-supermarkets/" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 hover:bg-orange-100 hover:text-orange-800">Grocery POS</a>
+          <a href="/pos-for-boutiques/" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 hover:bg-orange-100 hover:text-orange-800">Boutique POS</a>
+          <a href="/vs/dotpe/" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 hover:bg-orange-100 hover:text-orange-800">vs DotPe</a>
+          <a href="/vs/petpooja/" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 hover:bg-orange-100 hover:text-orange-800">vs Petpooja</a>
+          <a href="/vs/vyapar/" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 hover:bg-orange-100 hover:text-orange-800">vs Vyapar</a>
+          <a href="/pos-billing-software-uk/" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 hover:bg-orange-100 hover:text-orange-800">UK POS</a>
+          <a href="/pos-billing-software-dubai/" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 hover:bg-orange-100 hover:text-orange-800">Dubai UAE POS</a>
+          <a href="/pos-billing-software-singapore/" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 hover:bg-orange-100 hover:text-orange-800">Singapore POS</a>
+        </div>
+      </nav>
     </section>
   </main>
 

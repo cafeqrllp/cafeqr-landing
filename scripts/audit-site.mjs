@@ -528,8 +528,89 @@ async function fetchCloudflareZoneConfig(token, zoneId) {
   return result;
 }
 
+async function fetchCloudflareHostBreakdown(token, zoneId) {
+  const hostsQuery = `query($zoneTag:String!,$start:Time!,$end:Time!){
+    viewer{zones(filter:{zoneTag:$zoneTag}){
+      httpRequestsAdaptiveGroups(limit:12,orderBy:[count_DESC],filter:{datetime_geq:$start,datetime_lt:$end}){
+        count
+        dimensions{clientRequestHTTPHost}
+      }
+    }}
+  }`;
+  const err524Query = `query($zoneTag:String!,$start:Time!,$end:Time!){
+    viewer{zones(filter:{zoneTag:$zoneTag}){
+      httpRequestsAdaptiveGroups(limit:10,orderBy:[count_DESC],filter:{datetime_geq:$start,datetime_lt:$end,edgeResponseStatus:524}){
+        count
+        dimensions{clientRequestHTTPHost clientRequestPath}
+      }
+    }}
+  }`;
+  const err4xxQuery = `query($zoneTag:String!,$start:Time!,$end:Time!){
+    viewer{zones(filter:{zoneTag:$zoneTag}){
+      httpRequestsAdaptiveGroups(limit:12,orderBy:[count_DESC],filter:{datetime_geq:$start,datetime_lt:$end,edgeResponseStatus_in:[401,403,404]}){
+        count
+        dimensions{clientRequestHTTPHost edgeResponseStatus clientRequestPath}
+      }
+    }}
+  }`;
+
+  const runAdaptive = async (query, start, end) => {
+    const res = await safeFetch('https://api.cloudflare.com/client/v4/graphql', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query, variables: { zoneTag: zoneId, start, end } }),
+    });
+    return res.json();
+  };
+
+  const end = new Date().toISOString();
+  const windows = [
+    { label: '7d', start: new Date(Date.now() - 7 * 86400000).toISOString() },
+    { label: '24h', start: new Date(Date.now() - 24 * 3600000).toISOString() },
+  ];
+
+  for (const win of windows) {
+    try {
+      const [hRes, tRes, eRes] = await Promise.all([
+        runAdaptive(hostsQuery, win.start, end),
+        runAdaptive(err524Query, win.start, end),
+        runAdaptive(err4xxQuery, win.start, end),
+      ]);
+      const firstErr = hRes.errors?.[0]?.message || tRes.errors?.[0]?.message || eRes.errors?.[0]?.message;
+      if (firstErr) {
+        if (win.label === '24h') return { note: firstErr };
+        continue;
+      }
+      const mapRows = (res) => res?.data?.viewer?.zones?.[0]?.httpRequestsAdaptiveGroups || [];
+      return {
+        windowLabel: win.label,
+        hosts: mapRows(hRes).map((r) => ({
+          host: r.dimensions?.clientRequestHTTPHost || 'unknown',
+          count: r.count || 0,
+        })),
+        timeouts524: mapRows(tRes).map((r) => ({
+          host: r.dimensions?.clientRequestHTTPHost || 'unknown',
+          path: r.dimensions?.clientRequestPath || '/',
+          count: r.count || 0,
+        })),
+        errors4xx: mapRows(eRes).map((r) => ({
+          host: r.dimensions?.clientRequestHTTPHost || 'unknown',
+          status: r.dimensions?.edgeResponseStatus || 0,
+          path: r.dimensions?.clientRequestPath || '/',
+          count: r.count || 0,
+        })),
+      };
+    } catch (err) {
+      if (win.label === '24h') {
+        return { note: err instanceof Error ? err.message : 'Host breakdown unavailable' };
+      }
+    }
+  }
+  return { note: 'Host breakdown unavailable' };
+}
+
 /**
- * Optional Layer 2 connector: Cloudflare 7d/28d GraphQL zone analytics & live zone config.
+ * Optional Layer 2 connector: Cloudflare 7d/28d GraphQL zone analytics, live config & per-host error breakdowns.
  */
 async function fetchCloudflareStats() {
   const token = (process.env.CLOUDFLARE_API_TOKEN || '').trim();
@@ -574,7 +655,11 @@ async function fetchCloudflareStats() {
   };
 
   try {
-    const [richData, zoneConfig] = await Promise.all([runGraphql(richQuery, since28), fetchCloudflareZoneConfig(token, zoneId)]);
+    const [richData, zoneConfig, hostBreakdown] = await Promise.all([
+      runGraphql(richQuery, since28),
+      fetchCloudflareZoneConfig(token, zoneId),
+      fetchCloudflareHostBreakdown(token, zoneId),
+    ]);
     let data = richData;
     if (data.errors?.length) {
       data = await runGraphql(basicQuery, since28);
@@ -600,6 +685,7 @@ async function fetchCloudflareStats() {
       last28d: summary28,
       last7d: summary7.totals,
       zoneConfig,
+      hostBreakdown,
     };
   } catch (err) {
     return { configured: true, error: err instanceof Error ? err.message : 'Cloudflare API failed' };
@@ -1102,6 +1188,30 @@ function appendCloudflareSection(lines, cf) {
   }
   if (cf.last28d.topContentTypes.length) {
     lines.push(`- **Top Content Types (28d):** ${cf.last28d.topContentTypes.map((t) => `${t.type}: ${t.requests.toLocaleString()}`).join(' | ')}`);
+  }
+
+  const hb = cf.hostBreakdown;
+  if (hb?.hosts?.length) {
+    const hostTotal = hb.hosts.reduce((s, h) => s + h.count, 0) || 1;
+    lines.push('', `| Hostname (${hb.windowLabel}) | Requests | Share |`, '| :--- | :--- | :--- |');
+    for (const h of hb.hosts) {
+      lines.push(`| ${escCell(h.host)} | ${h.count.toLocaleString()} | ${((h.count / hostTotal) * 100).toFixed(1)}% |`);
+    }
+  }
+  if (hb?.timeouts524?.length) {
+    lines.push('', `| Top \`524\` Timeout Path (${hb.windowLabel}) | Host | Count |`, '| :--- | :--- | :--- |');
+    for (const row of hb.timeouts524) {
+      lines.push(`| \`${escCell(row.path)}\` | ${escCell(row.host)} | ${row.count.toLocaleString()} |`);
+    }
+  }
+  if (hb?.errors4xx?.length) {
+    lines.push('', `| Top \`401/403/404\` Hotspot (${hb.windowLabel}) | Status | Host | Count |`, '| :--- | :--- | :--- | :--- |');
+    for (const row of hb.errors4xx) {
+      lines.push(`| \`${escCell(row.path)}\` | ${row.status} | ${escCell(row.host)} | ${row.count.toLocaleString()} |`);
+    }
+  }
+  if (hb?.note) {
+    lines.push(`- **Per-Host Breakdown Note:** ${hb.note}`);
   }
 }
 

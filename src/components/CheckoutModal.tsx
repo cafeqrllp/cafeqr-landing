@@ -7,6 +7,7 @@ import {
   type CountryOption,
   detectBrowserCountryAndTimezone,
   findCountryOption,
+  formatApproxLocal,
   getDisplayPlanPrice,
 } from '../data/countries';
 
@@ -506,7 +507,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
               <h3 className="text-lg font-bold text-zinc-900">Complete Your Order</h3>
               <p className="text-xs text-zinc-500 mt-0.5">{plan.name}</p>
             </div>
-            <button onClick={onClose} className="p-2 rounded-full hover:bg-zinc-100 transition-colors text-zinc-400">
+            <button onClick={onClose} aria-label="Close checkout" className="p-2 rounded-full hover:bg-zinc-100 transition-colors text-zinc-500">
               <X className="w-5 h-5" />
             </button>
           </div>
@@ -585,8 +586,8 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
                     <span className="text-primary">{displayPricing.formatted}</span>
                   </div>
                   {!isIndia && (
-                    <p className="text-[11px] text-zinc-500 pt-1">
-                      Supports International Visa / Mastercard / Amex cards & PayPal. Your POS will automatically use <strong>{selectedCountry.posCurrency.code} ({selectedCountry.posCurrency.symbol})</strong> & <strong>{timezone}</strong>.
+                    <p className="text-[11px] text-zinc-600 pt-1">
+                      Billed in <strong>USD</strong> via Razorpay (International Visa / Mastercard / Amex &amp; PayPal).{formatApproxLocal(displayPricing.amount, selectedCountry.posCurrency.code)} Your POS workspace automatically uses <strong>{selectedCountry.posCurrency.code} ({selectedCountry.posCurrency.symbol})</strong> &amp; <strong>{timezone}</strong>.
                     </p>
                   )}
                 </div>
@@ -816,7 +817,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
                   `Pay ${displayPricing.formatted}`
                 )}
               </button>
-              <p className="text-center text-[10px] text-zinc-400 mt-2 font-semibold uppercase tracking-wider">
+              <p className="text-center text-[10px] text-zinc-500 mt-2 font-semibold uppercase tracking-wider">
                 🔒 Secured by Razorpay — {isIndia ? 'UPI / Cards / Netbanking' : 'International Cards & PayPal'}
               </p>
             </div>
