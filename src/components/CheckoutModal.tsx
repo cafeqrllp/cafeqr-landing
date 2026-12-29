@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, MapPin, User, Phone, Mail, Check, AlertCircle, Loader2, Package, Globe, Building2 } from 'lucide-react';
-import { trackEvent, readMetaBrowserIds, formatAttributionSummary } from '../utils/analytics';
+import { trackEvent, readMetaBrowserIds, formatAttributionSummary, isProductionAnalyticsHost } from '../utils/analytics';
 import {
   COUNTRIES,
   type CountryOption,
@@ -63,6 +63,26 @@ const POS_TYPES = [
   { value: 'OTHERS', label: 'Other Business' },
 ];
 
+const ADDON_MODULES = [
+  { id: 'KOT', label: 'Kitchen Order Ticket (KOT)', inrPrice: 499, usdPrice: 6 },
+  { id: 'CREDIT_LEDGER', label: 'Credit Ledger (Udhaar) Tabs', inrPrice: 499, usdPrice: 6 },
+  { id: 'CRM', label: 'Customer CRM, Loyalty & WhatsApp Bill', inrPrice: 999, usdPrice: 12 },
+  { id: 'BARCODE_SCANNER', label: 'Barcode Scanning & Label Printing', inrPrice: 999, usdPrice: 12 },
+  { id: 'INVENTORY', label: 'Inventory, Purchase & Stock ERP', inrPrice: 1999, usdPrice: 24 },
+] as const;
+
+function isCheckoutAddonsEnabled(): boolean {
+  return (import.meta.env.VITE_ENABLE_CHECKOUT_ADDONS ?? '').trim() === 'true' || !isProductionAnalyticsHost();
+}
+
+function getAddonPrice(addon: (typeof ADDON_MODULES)[number], currency: 'INR' | 'USD'): number {
+  return currency === 'USD' ? addon.usdPrice : addon.inrPrice;
+}
+
+function formatCheckoutAmount(amount: number, currency: 'INR' | 'USD'): string {
+  return currency === 'USD' ? `$${amount} USD` : `₹${amount.toLocaleString('en-IN')}`;
+}
+
 interface RazorpayPaymentResponse {
   razorpay_order_id: string;
   razorpay_payment_id: string;
@@ -81,7 +101,7 @@ interface RazorpayCheckoutInstance {
 }
 
 interface RazorpayConstructor {
-  new (options: Record<string, unknown>): RazorpayCheckoutInstance;
+  new(options: Record<string, unknown>): RazorpayCheckoutInstance;
 }
 
 declare global {
@@ -159,6 +179,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
   const [timezone, setTimezone] = useState<string>(initialSelection.timezone);
   const [form, setForm] = useState<CustomerForm>(initialForm);
   const [errors, setErrors] = useState<Partial<Record<keyof CustomerForm | 'dialCode', string>>>({});
+  const [selectedModules, setSelectedModules] = useState<string[]>([]);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [loading, setLoading] = useState(false);
   const [paymentError, setPaymentError] = useState('');
@@ -169,7 +190,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
   const isMountedRef = useRef(true);
   const paymentCompletedRef = useRef(false);
   const abandonSentRef = useRef(false);
-  const abandonCaptureRef = useRef<() => boolean>(() => false);
+  const abandonCaptureRef = useRef<(reason?: string) => boolean>(() => false);
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -185,7 +206,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
     if (typeof window === 'undefined') return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        const sent = abandonCaptureRef.current();
+        const sent = abandonCaptureRef.current('Escape pressed');
         if (plan && !paymentCompletedRef.current) {
           trackEvent('checkout_modal_closed', { plan_id: plan.id, stage: sent ? 'abandon_captured' : 'escape_dismissed' });
         }
@@ -193,7 +214,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
       }
     };
     const onPageHide = () => {
-      abandonCaptureRef.current();
+      abandonCaptureRef.current('Tab closed');
     };
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('pagehide', onPageHide);
@@ -204,7 +225,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
   }, [onClose, plan]);
 
   useEffect(() => {
-    abandonCaptureRef.current = () => {
+    abandonCaptureRef.current = (reason = 'Checkout modal closed') => {
       if (!plan || paymentCompletedRef.current || abandonSentRef.current) {
         return false;
       }
@@ -212,22 +233,28 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
       const dialDigits = dialCode.replace(/[^0-9]/g, '');
       const e164 = dialDigits ? `+${dialDigits}${digits}` : (digits ? `+${digits}` : '');
       const hasEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
-      const hasPhone = digits.length >= 7;
-      if (!hasEmail && !hasPhone) {
+      // Backend FounderLeadService requires a primary phone number; skip email-only exits to avoid HTTP 500.
+      if (digits.length < 7) {
         return false;
       }
       abandonSentRef.current = true;
       const countryOpt = findCountryOption(country);
       const pricing = getDisplayPlanPrice(plan.id, plan.price, countryOpt.isoCode);
+      const activeAddons = isCheckoutAddonsEnabled()
+        ? ADDON_MODULES.filter((m) => selectedModules.includes(m.id))
+        : [];
+      const total = pricing.amount + activeAddons.reduce((sum, m) => sum + getAddonPrice(m, pricing.currency), 0);
+      const totalFormatted = formatCheckoutAmount(total, pricing.currency);
+      const addonsNote = activeAddons.length ? ` + ${activeAddons.map((m) => m.id).join(',')}` : '';
       const attrSummary = formatAttributionSummary();
       const abandonPayload = {
         name: form.name.trim() || 'Checkout Visitor',
         businessName: form.businessName.trim() || undefined,
-        phone: hasPhone ? (e164 || digits) : undefined,
+        phone: e164 || digits,
         email: hasEmail ? form.email.trim() : undefined,
         city: form.city.trim() || countryOpt.name,
         source: 'CHECKOUT_ABANDON',
-        notes: `Abandoned checkout: ${plan.id} (${pricing.formatted}) | Country: ${countryOpt.name}${attrSummary ? ` | ${attrSummary}` : ''}`,
+        notes: `Abandoned checkout: ${plan.id}${addonsNote} (${totalFormatted}) | ${reason} | Country: ${countryOpt.name}${attrSummary ? ` | ${attrSummary}` : ''}`,
       };
       try {
         void fetch(`${backendApiUrl}/api/v1/public/leads`, {
@@ -241,7 +268,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
       }
       return true;
     };
-  }, [backendApiUrl, country, dialCode, form, plan]);
+  }, [backendApiUrl, country, dialCode, form, plan, selectedModules]);
 
   // Lock background body scroll and isolate mouse wheel when modal is open
   useEffect(() => {
@@ -258,7 +285,23 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
 
   const selectedCountry: CountryOption = findCountryOption(country);
   const isIndia = selectedCountry.isoCode === 'IN';
+  const addonsEnabled = isCheckoutAddonsEnabled();
   const displayPricing = getDisplayPlanPrice(plan.id, plan.price, selectedCountry.isoCode);
+  const selectedAddonItems = addonsEnabled
+    ? ADDON_MODULES.filter((m) => selectedModules.includes(m.id))
+    : [];
+  const addonsTotal = selectedAddonItems.reduce(
+    (sum, m) => sum + getAddonPrice(m, displayPricing.currency),
+    0
+  );
+  const totalAmount = displayPricing.amount + addonsTotal;
+  const totalFormatted = formatCheckoutAmount(totalAmount, displayPricing.currency);
+  const toggleAddon = (moduleId: string) => {
+    setSelectedModules((prev) =>
+      prev.includes(moduleId) ? prev.filter((id) => id !== moduleId) : [...prev, moduleId]
+    );
+    setPaymentError('');
+  };
   const cleanDialDigits = dialCode.replace(/[^0-9]/g, '');
   const cleanPhoneDigits = form.phone.replace(/[^0-9]/g, '');
   const formattedE164Phone = cleanDialDigits
@@ -332,7 +375,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
     setConfirmedPhone(formattedE164Phone || form.phone);
     trackEvent('checkout_payment_success', {
       plan_id: plan.id,
-      price: displayPricing.amount,
+      price: totalAmount,
       currency: displayPricing.currency,
       country: selectedCountry.isoCode,
       order_id: confirmedOrderId,
@@ -398,9 +441,11 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
       pincode: form.pincode.trim(),
     };
 
+    const selectedAddonsToSend = addonsEnabled ? selectedAddonItems.map((m) => m.id) : [];
+
     trackEvent('checkout_start_payment', {
       plan_id: plan.id,
-      price: displayPricing.amount,
+      price: totalAmount,
       currency: displayPricing.currency,
       country: selectedCountry.isoCode,
     });
@@ -413,6 +458,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
         body: JSON.stringify({
           planId: plan.id,
           currency: displayPricing.currency,
+          ...(selectedAddonsToSend.length > 0 ? { selectedModules: selectedAddonsToSend } : {}),
           customer: customerPayload,
         }),
       });
@@ -427,6 +473,12 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
 
       if (!payment.orderId || !payment.keyId) {
         throw new Error('Invalid payment response from server');
+      }
+      if (
+        selectedAddonsToSend.length > 0 &&
+        (!Array.isArray(payment.selectedModules) || payment.selectedModules.length !== selectedAddonsToSend.length)
+      ) {
+        throw new Error('Add-on checkout is not yet active on this server. Please uncheck add-ons or contact us on WhatsApp.');
       }
 
       // 2. Open Razorpay checkout (lazy-loaded on modal open)
@@ -458,6 +510,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
               const recovered = await pollOrderStatusWithRetry(payment.orderId, 2, 1500);
               if (recovered) return;
             }
+            abandonCaptureRef.current('Razorpay popup closed');
             if (isMountedRef.current) {
               setLoading(false);
             }
@@ -533,7 +586,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
   };
 
   const handleClose = () => {
-    const sent = abandonCaptureRef.current();
+    const sent = abandonCaptureRef.current('Checkout modal closed');
     if (!paymentCompletedRef.current) {
       trackEvent('checkout_modal_closed', { plan_id: plan.id, stage: sent ? 'abandon_captured' : 'dismissed' });
     }
@@ -541,13 +594,12 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
   };
 
   const inputClass = (key: keyof CustomerForm | 'dialCode') =>
-    `w-full px-4 py-3 bg-zinc-50 border rounded-xl text-sm outline-none transition-all ${
-      errors[key] ? 'border-red-400 bg-red-50/50' : 'border-zinc-200 focus:border-primary focus:ring-2 focus:ring-primary/10'
+    `w-full px-4 py-3 bg-zinc-50 border rounded-xl text-sm outline-none transition-all ${errors[key] ? 'border-red-400 bg-red-50/50' : 'border-zinc-200 focus:border-primary focus:ring-2 focus:ring-primary/10'
     }`;
 
   const posLoginHref =
     typeof window !== 'undefined' &&
-    (window.location.hostname.includes('test') || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+      (window.location.hostname.includes('test') || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
       ? 'https://cafe-test-qr-frontend.vercel.app/login'
       : 'https://pos.cafeqr.in/login/';
 
@@ -648,6 +700,14 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
                     <span className="text-zinc-700">CafeQR POS Software — 1 Year</span>
                     <span className="font-medium text-zinc-800">Included</span>
                   </div>
+                  {selectedAddonItems.map((addon) => (
+                    <div key={addon.id} className="flex justify-between text-sm">
+                      <span className="text-zinc-700">{addon.label}</span>
+                      <span className="font-medium text-zinc-800 shrink-0 ml-2">
+                        +{formatCheckoutAmount(getAddonPrice(addon, displayPricing.currency), displayPricing.currency)}
+                      </span>
+                    </div>
+                  ))}
                   <div className="flex justify-between text-sm">
                     <span className="text-zinc-700">Free Setup & Onboarding</span>
                     <span className="font-medium text-emerald-600">Free</span>
@@ -655,14 +715,54 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
                   <div className="border-t border-dashed border-zinc-200 my-2" />
                   <div className="flex justify-between text-base font-bold">
                     <span className="text-zinc-900">Total</span>
-                    <span className="text-primary">{displayPricing.formatted}</span>
+                    <span className="text-[#C2410C]">{totalFormatted}</span>
                   </div>
                   {!isIndia && (
                     <p className="text-[11px] text-zinc-600 pt-1">
-                      Billed in <strong>USD</strong> via Razorpay (International Visa / Mastercard / Amex &amp; PayPal).{formatApproxLocal(displayPricing.amount, selectedCountry.posCurrency.code)} Your POS workspace automatically uses <strong>{selectedCountry.posCurrency.code} ({selectedCountry.posCurrency.symbol})</strong> &amp; <strong>{timezone}</strong>.
+                      Billed in <strong>USD</strong> via Razorpay (International Visa / Mastercard / Amex &amp; PayPal).{formatApproxLocal(totalAmount, selectedCountry.posCurrency.code)} Your POS workspace automatically uses <strong>{selectedCountry.posCurrency.code} ({selectedCountry.posCurrency.symbol})</strong> &amp; <strong>{timezone}</strong>.
                     </p>
                   )}
                 </div>
+
+                {/* Optional ERP Add-On Modules (gated until Production backend runs V1_233) */}
+                {addonsEnabled && (
+                  <div className="bg-white rounded-2xl p-4 border border-zinc-200 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="text-xs font-bold text-zinc-600 uppercase tracking-wide">
+                        Optional ERP Add-Ons (1 Year)
+                      </h4>
+                      <span className="text-[11px] text-zinc-500">Add anytime</span>
+                    </div>
+                    <div className="space-y-2">
+                      {ADDON_MODULES.map((addon) => {
+                        const checked = selectedModules.includes(addon.id);
+                        return (
+                          <label
+                            key={addon.id}
+                            className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl border text-xs cursor-pointer transition-colors ${
+                              checked
+                                ? 'bg-orange-50 border-orange-300 text-zinc-900'
+                                : 'bg-zinc-50 border-zinc-200 text-zinc-700 hover:border-zinc-300'
+                            }`}
+                          >
+                            <span className="flex items-center gap-2.5 min-w-0">
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={() => toggleAddon(addon.id)}
+                                className="w-4 h-4 rounded border-zinc-300 accent-[#EA580C] shrink-0"
+                              />
+                              <span className="font-medium leading-snug">{addon.label}</span>
+                            </span>
+                            <span className="font-bold text-[#C2410C] shrink-0">
+                              +{formatCheckoutAmount(getAddonPrice(addon, displayPricing.currency), displayPricing.currency)}/yr
+                            </span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
 
                 {/* Country & Business Details */}
                 <div className="space-y-3">
@@ -732,9 +832,8 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
                       <div className="flex gap-2">
                         {selectedCountry.isoCode === 'OTHERS' ? (
                           <input
-                            className={`w-24 shrink-0 px-3 py-3 bg-zinc-50 border rounded-xl text-sm outline-none font-semibold text-zinc-800 ${
-                              errors.dialCode ? 'border-red-400 bg-red-50/50' : 'border-zinc-200 focus:border-primary'
-                            }`}
+                            className={`w-24 shrink-0 px-3 py-3 bg-zinc-50 border rounded-xl text-sm outline-none font-semibold text-zinc-800 ${errors.dialCode ? 'border-red-400 bg-red-50/50' : 'border-zinc-200 focus:border-primary'
+                              }`}
                             placeholder="+Code"
                             value={dialCode}
                             onChange={(e) => {
@@ -889,7 +988,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
                 {loading ? (
                   <><Loader2 className="w-4 h-4 animate-spin" /> Processing...</>
                 ) : (
-                  `Pay ${displayPricing.formatted}`
+                  `Pay ${totalFormatted}`
                 )}
               </button>
               <p className="text-center text-[10px] text-zinc-500 mt-2 font-semibold uppercase tracking-wider">
