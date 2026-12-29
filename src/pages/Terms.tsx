@@ -17,12 +17,17 @@ export default function Terms({ onBack, posLoginUrl }: TermsProps) {
           >
             <ArrowLeft className="w-4 h-4" /> Back to Home
           </button>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <picture>
               <source srcSet="/logo-sm.webp" type="image/webp" />
-              <img src="/logo.png" alt="Cafe QR Logo" width={32} height={31} className="w-8 h-8 object-contain rounded-md" />
+              <img src="/logo.png" alt="CafeQR POS & ERP Logo" width={32} height={32} className="w-8 h-8 object-contain rounded-md" />
             </picture>
-            <span className="text-base font-bold tracking-tight text-zinc-900">Cafe QR ERP</span>
+            <div className="flex flex-col leading-none text-left">
+              <span className="text-[18px] font-extrabold tracking-[-0.03em] text-[#0F172A]">CafeQR</span>
+              <span className="text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#C2410C] mt-[2px]">
+                POS &amp; ERP
+              </span>
+            </div>
           </div>
         </div>
         <div className="flex items-center gap-4">
@@ -144,8 +149,8 @@ export default function Terms({ onBack, posLoginUrl }: TermsProps) {
 
           {/* Contact footer inside card */}
           <div className="pt-6 border-t border-zinc-100 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-zinc-500">
-            <p>For legal inquiries: <a href="mailto:pnriyas50@gmail.com" className="text-primary font-bold hover:underline">pnriyas50@gmail.com</a></p>
-            <p>© {new Date().getFullYear()} CafeQR LLP. All rights reserved.</p>
+            <p>For legal inquiries: <a href="mailto:support@cafeqr.in" className="text-primary font-bold hover:underline">support@cafeqr.in</a></p>
+            <p>© {new Date().getFullYear()} CafeQR LLP · A SharpINtell Company. All rights reserved.</p>
           </div>
         </div>
 

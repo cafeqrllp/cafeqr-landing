@@ -44,6 +44,10 @@ const PRODUCT_TOOLS_LINKS: FooterLink[] = [
   { label: 'Pro 80mm Auto-Cutter Kit', href: '#pricing' },
   { label: 'Software Only License', href: '#pricing' },
   { label: 'Thermal Printer Guide', href: '/bluetooth-thermal-printer-billing/' },
+  { label: 'KOT & Kitchen Display (KDS)', href: '/features/kot-kitchen-display-system/' },
+  { label: 'Inventory & Recipe ERP', href: '/features/inventory-recipe-management/' },
+  { label: 'Accounting, Khata & Expenses', href: '/features/accounting-khata-expense-tracking/' },
+  { label: 'QR Menu & 0% Delivery', href: '/features/qr-menu-direct-delivery/' },
   { label: '0% Commission Calculator', href: '/tools/aggregator-commission-calculator/' },
   { label: 'GST & VAT PDF Invoice Maker', href: '/tools/gst-vat-bill-generator/' },
   { label: 'All POS Comparisons', href: '/compare/' },
@@ -222,6 +226,21 @@ export default function SiteFooter({ posLoginUrl, onOpenTerms }: SiteFooterProps
                 <span>Thrissur, Kerala, India</span>
               </li>
               <li>
+                <a href="/about/" className="text-zinc-600 hover:text-primary transition-colors block">
+                  About CafeQR
+                </a>
+              </li>
+              <li>
+                <a href="/partners/" className="text-zinc-600 hover:text-primary transition-colors block">
+                  Dealer &amp; Partner Program
+                </a>
+              </li>
+              <li>
+                <a href="/privacy-policy/" className="text-zinc-600 hover:text-primary transition-colors block">
+                  Privacy Policy
+                </a>
+              </li>
+              <li>
                 <a
                   href="#terms"
                   onClick={(e) => {
@@ -241,12 +260,17 @@ export default function SiteFooter({ posLoginUrl, onOpenTerms }: SiteFooterProps
         {/* Sub-footer with safe clearance on right for FloatingWhatsApp FAB */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-7 sm:pr-56 text-xs text-zinc-500">
           <div className="flex flex-wrap items-center gap-4">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               <picture>
                 <source srcSet="/logo-sm.webp" type="image/webp" />
-                <img src="/logo.png" alt="Cafe QR Logo" width={28} height={27} className="w-7 h-7 object-contain rounded-md" />
+                <img src="/logo.png" alt="CafeQR POS & ERP Logo" width={32} height={32} className="w-8 h-8 object-contain rounded-md" />
               </picture>
-              <span className="font-bold text-zinc-800 text-sm">Cafe QR POS System</span>
+              <div className="flex flex-col leading-none text-left">
+                <span className="font-extrabold tracking-[-0.03em] text-[#0F172A] text-[18px]">CafeQR</span>
+                <span className="text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#C2410C] mt-[2px]">
+                  POS &amp; ERP
+                </span>
+              </div>
             </div>
             <div className="flex items-center gap-2" aria-label="CafeQR social media profiles">
               {SOCIAL_LINKS.map((social) => (
@@ -266,7 +290,7 @@ export default function SiteFooter({ posLoginUrl, onOpenTerms }: SiteFooterProps
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-zinc-600 text-left sm:text-right">
-            <span>© {new Date().getFullYear()} Cafe QR. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} CafeQR LLP · A SharpINtell Company</span>
             <span className="text-zinc-400 hidden sm:inline" aria-hidden="true">•</span>
             <span className="text-zinc-600">Built for Hospitality &amp; Retail Worldwide</span>
           </div>

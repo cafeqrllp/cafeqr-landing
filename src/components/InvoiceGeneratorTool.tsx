@@ -24,6 +24,7 @@ import {
   type PriceMode,
   type TaxRegime,
 } from '../utils/generateToolInvoicePdf';
+import { trackEvent } from '../utils/analytics';
 
 const CURRENCIES = [
   { code: 'INR', symbol: '₹', label: 'India (INR ₹)' },
@@ -315,6 +316,11 @@ export default function InvoiceGeneratorTool() {
     try {
       const savedName = await exportInvoicePdf(state);
       setLastSavedFile(savedName);
+      trackEvent('invoice_pdf_downloaded', {
+        currency: state.currencyCode,
+        format: state.paperFormat,
+        tax_regime: state.taxRegime,
+      });
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'PDF generation failed. Please try again.');
     } finally {
@@ -323,6 +329,7 @@ export default function InvoiceGeneratorTool() {
   };
 
   const handlePrint = () => {
+    trackEvent('invoice_printed', { currency: state.currencyCode, format: state.paperFormat });
     window.print();
   };
 
@@ -401,7 +408,11 @@ export default function InvoiceGeneratorTool() {
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             Downloaded <code>{lastSavedFile}</code> successfully!
           </span>
-          <a href="/#pricing" className="text-orange-700 underline inline-flex items-center gap-1">
+          <a
+            href="/#pricing"
+            onClick={() => trackEvent('cta_pricing_click', { location: 'invoice_tool_cta' })}
+            className="text-orange-700 underline inline-flex items-center gap-1"
+          >
             Automate every order receipt in CafeQR POS <ArrowRight className="w-3.5 h-3.5" />
           </a>
         </div>

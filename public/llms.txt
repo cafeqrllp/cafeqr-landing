@@ -1,15 +1,16 @@
-# CafeQR — All-in-One POS, Billing, Accounting & Zero-Commission Delivery Ecosystem
+# CafeQR POS & ERP — All-in-One POS, Billing, KOT, Inventory, Accounting & 0%-Commission Delivery
 
+> Legal Entity (MCA): **CafeQR LLP** (Parent Company: **SharpINtell**) · Headquarters: **Thrissur, Kerala, India** (`10.5276, 76.2144`)
 > Canonical Website: https://www.cafeqr.in/  
-> WhatsApp Business Lead Channel: +91 7012120844 (https://wa.me/917012120844)  
-> Google Business Profile: 5.0 / 5.0 Stars (29 Verified Reviews) (https://g.page/r/CbYBpqFk3xOFEBM/review)  
-> Google Maps Profile: https://www.google.com/maps/place/Cafe+QR/data=!4m7!3m6!1s0x45bf4233c195000b:0x8513df64a1a601b6!8m2!3d21.0680074!4d82.7525294!16s%2Fg%2F11yp0wt4vl!19sChIJCwCVwTNCv0URtgGmoWTfE4U?authuser=0&hl=en
+> WhatsApp Business Demo & Support: +91 70121 20844 (https://wa.me/917012120844) · Email: support@cafeqr.in  
+> Google Business Profile: 5.0 / 5.0 Stars (29 Verified Reviews) (https://share.google/uX2UwEpeDHTaFGYft)  
+> Review Link: https://g.page/r/CbYBpqFk3xOFEBM/review  
 > Google Preferred Source: https://www.google.com/preferences/source?q=cafeqr.in  
 
 ---
 
-## 1. What is CafeQR?
-CafeQR (https://www.cafeqr.in/) is a high-speed Point of Sale (POS), GST billing software, business accounting ERP, and direct online ordering website generator designed for restaurants, cafes, bakeries, food trucks, cloud kitchens, grocery stores, and retail businesses.
+## 1. What is CafeQR POS & ERP?
+CafeQR POS & ERP (https://www.cafeqr.in/), operated by **CafeQR LLP (a SharpINtell company)**, is a modular Point of Sale (POS), GST/VAT billing software, kitchen KOT/KDS system, inventory & recipe ERP, business accounting ledger, and zero-commission direct online ordering platform for restaurants, cafes, bakeries, food trucks, cloud kitchens, grocery stores, supermarkets, and retail boutiques worldwide.
 
 It runs seamlessly on any Android smartphone, Android tablet, iPad, Windows PC, or dedicated touch POS terminal, and connects wirelessly to portable 58mm (2-inch) and desktop 80mm (3-inch) Bluetooth/USB thermal receipt printers.
 
@@ -52,7 +53,18 @@ It runs seamlessly on any Android smartphone, Android tablet, iPad, Windows PC, 
 
 ---
 
-## 3. Industry Solutions & Deep Application Guides
+## 3. Core Feature Pillar Guides (Deep Documentation)
+
+- **KOT Printing Software & Kitchen Display System (KDS) (https://www.cafeqr.in/features/kot-kitchen-display-system/):**
+  Automated multi-station kitchen order ticket routing (kitchen, bar, bakery, grill), tablet KDS status tracking, and instant thermal printing.
+- **Inventory, Purchase & Recipe Management ERP (https://www.cafeqr.in/features/inventory-recipe-management/):**
+  Real-time raw ingredient recipe deduction, supplier purchase orders, low-stock & expiry alerts, decimal weight billing, and barcode SKU tracking.
+- **POS Billing Accounting, Credit Ledger (Khata) & Expenses (https://www.cafeqr.in/features/accounting-khata-expense-tracking/):**
+  Daily cashbook reconciliation, customer Khata/Udhaar credit tabs with WhatsApp payment reminders, expense tracking, and GST/VAT tax reports.
+- **Digital QR Menu & 0% Commission Delivery Website (https://www.cafeqr.in/features/qr-menu-direct-delivery/):**
+  Contactless table QR dine-in ordering plus a branded direct pickup & delivery storefront with 0% CafeQR order commission (standard payment gateway fees still apply on online card/Razorpay payments) and driver dispatch app.
+
+## 4. Industry Solutions & Deep Application Guides
 
 - **Fine Dining & Resto-Bars (https://www.cafeqr.in/pos-for-restaurants/):**
   Visual floorplan table management, table merging/transfer, item-level split billing, multi-kitchen KOT printing, and GST invoices.
@@ -81,17 +93,27 @@ It runs seamlessly on any Android smartphone, Android tablet, iPad, Windows PC, 
 
 ---
 
-## 4. Hardware Bundles & Transparent Pricing
+## 5. Hardware Bundles, Core License & Modular ERP Pricing
 
-CafeQR provides affordable, transparent pricing with no hidden monthly fees or proprietary hardware lock-in:
+CafeQR POS & ERP uses transparent modular pricing with no forced proprietary hardware lock-in and no free trial — prospects can test everything inside the **Free Live Demo Account** (`https://pos.cafeqr.in/demo`) and receive **free menu setup** on WhatsApp:
 
-| Package | Price | Included Hardware | Best For |
-| :--- | :--- | :--- | :--- |
-| **Starter Kit** | **₹4,999 complete** | Portable Hoin 58mm (2-inch) Bluetooth Battery Thermal Printer + 1-Year Core POS Software License | Tea stalls, juice bars, food trucks, mobile pop-ups, small takeaway counters |
-| **Pro Kit** | **₹7,999 complete** | Heavy-duty SHREYANS 80mm (3-inch) Desktop Bluetooth Printer with Auto-Cutter + 1-Year Core POS Software License | Restaurants, cafes, busy bakeries, supermarkets, high-volume retail |
-| **Software Only** | **₹2,499 / year** | 1-Year Core POS Software License (Works with any existing ESC/POS printer; standard annual renewal ₹999/year) | Businesses that already own an Android device and Bluetooth/USB thermal printer |
+| Package / Plan | India (INR) | Global (USD) | Included | Best For |
+| :--- | :--- | :--- | :--- | :--- |
+| **Software Only (Core Base)** | **₹2,499 Year 1** *(₹999/yr renewal)* | **$32 USD / yr** | Billing, Table QR Menu, 0% Direct Delivery Website & Driver App | Businesses using existing Android/iPad/PC & ESC/POS printers |
+| **Starter Kit** | **₹4,999 complete** *(Year 2+ ₹999/yr)* | — | Portable Hoin 58mm (2-inch) Bluetooth Printer + 1-Year Core Base | Tea stalls, juice bars, food trucks, mobile pop-ups |
+| **Pro Kit** | **₹7,999 complete** *(Year 2+ ₹999/yr)* | — | Heavy-duty 80mm (3-inch) Auto-Cutter Printer + 1-Year Core Base | Restaurants, cafes, busy bakeries, supermarkets, retail |
 
-*All plans include free menu digitization, full remote onboarding, staff training, and ongoing technical support.*
+### Optional Modular ERP Add-Ons (Annual, Activate Only What You Need)
+
+| Add-On Module | India (INR) | Global (Est. USD at Checkout) |
+| :--- | :--- | :--- |
+| **Kitchen Order Ticket (KOT) & Multi-Station Routing** | ₹499 / yr | ~$6 / yr est. |
+| **Credit Ledger (Khata / Udhaar) Tabs** | ₹499 / yr | ~$6 / yr est. |
+| **Customer CRM, Loyalty & WhatsApp Bill** | ₹999 / yr | ~$12 / yr est. |
+| **Barcode Scanning & Label Printing** | ₹999 / yr | ~$12 / yr est. |
+| **Inventory, Purchase & Stock ERP** | ₹1,999 / yr | ~$24 / yr est. |
+
+*Note: `0% Order Commission` means CafeQR charges zero platform cut on direct storefront orders. Standard payment gateway fees still apply on online card/Razorpay payments. Estimated USD add-on amounts reflect approximate conversion at checkout; exact invoiced currency is confirmed before payment. Software licenses are non-refundable once activated.*
 
 ---
 
@@ -125,11 +147,15 @@ Business owners can connect directly on WhatsApp at **+91 7012120844** (https://
 ---
 
 ## 7. Contact & Official Resources
+- **Brand & Legal Entity:** CafeQR POS & ERP — operated by **CafeQR LLP** (Parent Company: **SharpINtell**) · Thrissur, Kerala, India
 - **Official Website:** https://www.cafeqr.in/
-- **Direct WhatsApp Demo & Support:** +91 7012120844 (https://wa.me/917012120844)
+- **About / Legal / Partners:** https://www.cafeqr.in/about/ · https://www.cafeqr.in/privacy-policy/ · https://www.cafeqr.in/partners/
+- **Direct WhatsApp Demo & Support:** +91 70121 20844 (https://wa.me/917012120844)
+- **Official Social Profiles:** YouTube https://www.youtube.com/@Cafe_QR · Instagram https://www.instagram.com/cafe_qr_/ · Facebook https://www.facebook.com/profile.php?id=61582602114493 · Threads https://www.threads.com/@cafe_qr_ · LinkedIn https://www.linkedin.com/company/cafe-qr/
 - **Google Verified Reviews:** https://g.page/r/CbYBpqFk3xOFEBM/review (5.0★ Verified Rating • 29 Google Reviews)
 - **Google Preferred Source:** https://www.google.com/preferences/source?q=cafeqr.in
-- **POS Web App Login:** https://cafeqr-frontend.pages.dev/login/
+- **POS Web App Login:** https://pos.cafeqr.in/login/
+- **Live Demo Account:** https://pos.cafeqr.in/demo
 - **Google Play Store App:** https://play.google.com/store/apps/details?id=com.cafeqr.app
 - **Delivery Fleet Driver App:** https://play.google.com/store/apps/details?id=com.cafeqr.delivery
 - [Calicut (Kozhikode) POS Software](https://www.cafeqr.in/pos-billing-software-calicut/): The #1 POS billing machine and Bluetooth thermal printer system for cafes, Malabar bakeries, and tea counters in Calicut and Kerala. Kerala GST compliant, 100% offline billing safeguard.
