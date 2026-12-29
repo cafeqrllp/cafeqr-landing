@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, MapPin, User, Phone, Mail, Check, AlertCircle, Loader2, Package, Globe, Building2 } from 'lucide-react';
-import { trackEvent, readMetaBrowserIds } from '../utils/analytics';
+import { trackEvent, readMetaBrowserIds, formatAttributionSummary } from '../utils/analytics';
 import {
   COUNTRIES,
   type CountryOption,
@@ -168,6 +168,8 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
 
   const isMountedRef = useRef(true);
   const paymentCompletedRef = useRef(false);
+  const abandonSentRef = useRef(false);
+  const abandonCaptureRef = useRef<() => boolean>(() => false);
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -178,6 +180,68 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
       isMountedRef.current = false;
     };
   }, [plan]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        const sent = abandonCaptureRef.current();
+        if (plan && !paymentCompletedRef.current) {
+          trackEvent('checkout_modal_closed', { plan_id: plan.id, stage: sent ? 'abandon_captured' : 'escape_dismissed' });
+        }
+        onClose();
+      }
+    };
+    const onPageHide = () => {
+      abandonCaptureRef.current();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('pagehide', onPageHide);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('pagehide', onPageHide);
+    };
+  }, [onClose, plan]);
+
+  useEffect(() => {
+    abandonCaptureRef.current = () => {
+      if (!plan || paymentCompletedRef.current || abandonSentRef.current) {
+        return false;
+      }
+      const digits = form.phone.replace(/[^0-9]/g, '');
+      const dialDigits = dialCode.replace(/[^0-9]/g, '');
+      const e164 = dialDigits ? `+${dialDigits}${digits}` : (digits ? `+${digits}` : '');
+      const hasEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
+      const hasPhone = digits.length >= 7;
+      if (!hasEmail && !hasPhone) {
+        return false;
+      }
+      abandonSentRef.current = true;
+      const countryOpt = findCountryOption(country);
+      const pricing = getDisplayPlanPrice(plan.id, plan.price, countryOpt.isoCode);
+      const attrSummary = formatAttributionSummary();
+      const abandonPayload = {
+        name: form.name.trim() || 'Checkout Visitor',
+        businessName: form.businessName.trim() || undefined,
+        phone: hasPhone ? (e164 || digits) : undefined,
+        email: hasEmail ? form.email.trim() : undefined,
+        city: form.city.trim() || countryOpt.name,
+        source: 'CHECKOUT_ABANDON',
+        notes: `Abandoned checkout: ${plan.id} (${pricing.formatted}) | Country: ${countryOpt.name}${attrSummary ? ` | ${attrSummary}` : ''}`,
+      };
+      try {
+        void fetch(`${backendApiUrl}/api/v1/public/leads`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(abandonPayload),
+          keepalive: true,
+        });
+      } catch {
+        // Non-blocking best-effort lead recovery
+      }
+      return true;
+    };
+  }, [backendApiUrl, country, dialCode, form, plan]);
 
   // Lock background body scroll and isolate mouse wheel when modal is open
   useEffect(() => {
@@ -468,6 +532,14 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
     }
   };
 
+  const handleClose = () => {
+    const sent = abandonCaptureRef.current();
+    if (!paymentCompletedRef.current) {
+      trackEvent('checkout_modal_closed', { plan_id: plan.id, stage: sent ? 'abandon_captured' : 'dismissed' });
+    }
+    onClose();
+  };
+
   const inputClass = (key: keyof CustomerForm | 'dialCode') =>
     `w-full px-4 py-3 bg-zinc-50 border rounded-xl text-sm outline-none transition-all ${
       errors[key] ? 'border-red-400 bg-red-50/50' : 'border-zinc-200 focus:border-primary focus:ring-2 focus:ring-primary/10'
@@ -488,7 +560,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           className="fixed inset-0 bg-black/60 backdrop-blur-sm"
-          onClick={onClose}
+          onClick={handleClose}
         />
 
         {/* Modal Window */}
@@ -507,7 +579,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
               <h3 className="text-lg font-bold text-zinc-900">Complete Your Order</h3>
               <p className="text-xs text-zinc-500 mt-0.5">{plan.name}</p>
             </div>
-            <button onClick={onClose} aria-label="Close checkout" className="p-2 rounded-full hover:bg-zinc-100 transition-colors text-zinc-500">
+            <button onClick={handleClose} aria-label="Close checkout" className="p-2 rounded-full hover:bg-zinc-100 transition-colors text-zinc-500">
               <X className="w-5 h-5" />
             </button>
           </div>
@@ -705,6 +777,9 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
                       </div>
                       {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email}</p>}
                     </div>
+                    <p className="text-[11px] text-zinc-500">
+                      We only use these details to send your login and help with free setup.
+                    </p>
                   </div>
                 </div>
 
@@ -764,8 +839,8 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
                       </div>
                     </div>
                     {!isIndia && (
-                      <p className="text-[11px] text-zinc-500">
-                        International hardware dispatch available — courier details are coordinated after order confirmation.
+                      <p className="text-[11px] text-zinc-600">
+                        International courier fee &amp; customs are confirmed before dispatch — most global outlets pick Software Only ($32/yr) with a local ESC/POS printer.
                       </p>
                     )}
                   </div>

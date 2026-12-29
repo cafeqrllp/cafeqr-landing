@@ -9,24 +9,26 @@
 
 export const SITE_CONFIG = {
   brandName: "CafeQR",
-  fullName: "CafeQR POS & ERP Solutions",
+  fullName: "CafeQR POS & ERP",
+  legalName: "CafeQR LLP",
+  parentOrganization: "SharpINtell",
   tagline: "#1 POS Billing Software & Free Integrated Online Delivery App",
-  title: "CafeQR | #1 POS Billing Software & Free Integrated Online Delivery App",
-  description: "CafeQR POS is the ultimate all-in-one GST billing, inventory management, KOT kitchen printing & zero-commission online delivery website software for Restaurants, Cafes, Bakeries, Grocery Stores, Fashion & Retail outlets in India & Worldwide.",
-  keywords: "POS Billing Software, Restaurant POS Software, Bakery Billing Software, Grocery Store POS, Retail Billing Software, Fashion Store Billing, QR Code Digital Menu, KOT Printing Software, Online Delivery Website Generator, Thermal Printer Billing Machine, GST Billing POS India, Cafe POS Kerala, Kochi POS Software, Bangalore POS, Dubai POS Software",
+  title: "CafeQR POS & ERP | Billing, QR Menu & 0% Delivery App",
+  description: "CafeQR POS & ERP (by CafeQR LLP, a SharpINtell company) provides fast GST/VAT billing, thermal printing, QR ordering & 0% commission delivery for cafes, restaurants, bakeries & retail worldwide.",
+  keywords: "POS Billing Software, Restaurant POS Software, Bakery Billing Software, Grocery Store POS, Retail Billing Software, Fashion Store Billing, QR Code Digital Menu, KOT Printing Software, Online Delivery Website Generator, Thermal Printer Billing Machine, GST Billing POS India, Thrissur POS Software, Kerala POS, Bangalore POS, Dubai POS Software",
   
   domain: "cafeqr.in",
   canonicalUrl: "https://www.cafeqr.in",
-  supportPhone: "+91-8968968967",
+  supportPhone: "+91-7012120844",
   supportEmail: "support@cafeqr.in",
   logoUrl: "https://www.cafeqr.in/logo.png",
   ogImageUrl: "https://www.cafeqr.in/og-image.png",
   
   geo: {
     region: "IN-KL, IN",
-    placename: "Kochi, Kerala, India, Global",
-    latitude: 9.9312,
-    longitude: 76.2673,
+    placename: "Thrissur, Kerala, India, Global",
+    latitude: 10.5276,
+    longitude: 76.2144,
   },
   
   social: {

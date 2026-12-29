@@ -269,12 +269,17 @@ function App() {
       {/* Navigation */}
       <nav className="sticky top-0 left-0 right-0 z-50 bg-white/75 backdrop-blur-2xl border-b border-white/40 shadow-[0_4px_30px_rgba(0,0,0,0.02)]">
         <div className="flex justify-between items-center p-4 lg:px-8">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <picture>
               <source srcSet="/logo-sm.webp" type="image/webp" />
-              <img src="/logo.png" alt="Cafe QR Logo" width={40} height={39} className="w-10 h-10 object-contain rounded-md" />
+              <img src="/logo.png" alt="CafeQR POS & ERP Logo" width={36} height={36} className="w-9 h-9 object-contain rounded-md" />
             </picture>
-            <span className="text-xl font-bold tracking-tight text-zinc-900">Cafe QR ERP</span>
+            <div className="flex flex-col leading-none text-left">
+              <span className="text-[20px] font-extrabold tracking-[-0.03em] text-[#0F172A]">CafeQR</span>
+              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C2410C] mt-[2px]">
+                POS &amp; ERP
+              </span>
+            </div>
           </div>
 
           {/* Desktop Navigation Anchors */}
@@ -358,10 +363,11 @@ function App() {
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="mb-6 px-4 py-1.5 bg-white/70 backdrop-blur-md border border-white/50 shadow-sm rounded-full text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5"
+            className="mb-6 px-3.5 sm:px-4 py-1.5 bg-white/90 backdrop-blur-md border border-orange-200/80 shadow-sm rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wide sm:tracking-wider text-[#C2410C] flex items-center gap-1.5"
           >
-            <Sparkles className="w-3.5 h-3.5 text-primary fill-primary" />
-            <span>Billing, QR Menu &amp; Delivery — Cafes, Bakeries &amp; Retail</span>
+            <Sparkles className="w-3.5 h-3.5 text-primary fill-primary shrink-0" />
+            <span className="sm:hidden">POS, QR Menu &amp; Delivery</span>
+            <span className="hidden sm:inline">Billing, QR Menu &amp; Delivery — Cafes, Bakeries &amp; Retail</span>
           </motion.div>
 
           <motion.h1
@@ -495,15 +501,15 @@ function App() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className={`relative p-8 rounded-[2rem] border backdrop-blur-xl flex flex-col transition-all ${plan.highlight
+                className={`relative p-8 rounded-[2rem] border backdrop-blur-xl flex flex-col transition-all ${billingCurrency === 'USD' && plan.id === 'SOFTWARE_ONLY' ? 'order-first' : ''} ${plan.highlight
                     ? 'bg-zinc-900/90 border-zinc-700/50 text-white shadow-2xl scale-[1.03] ring-2 ring-primary/30'
                     : 'bg-white/70 border-white/60 shadow-[0_8px_30px_rgba(0,0,0,0.04)]'
                   }`}
               >
                 {/* Badge */}
-                {plan.badge && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-[#EA580C] text-white text-xs font-bold rounded-full shadow-lg shadow-orange-500/30 flex items-center gap-1.5">
-                    <Star className="w-3 h-3" /> {plan.badge}
+                {(billingCurrency === 'USD' && plan.id === 'SOFTWARE_ONLY' ? 'BEST FOR GLOBAL' : plan.badge) && (
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-[#EA580C] text-white text-xs font-bold rounded-full shadow-lg shadow-orange-500/30 flex items-center gap-1.5 whitespace-nowrap">
+                    <Star className="w-3 h-3" /> {billingCurrency === 'USD' && plan.id === 'SOFTWARE_ONLY' ? 'BEST FOR GLOBAL' : plan.badge}
                   </div>
                 )}
 
@@ -600,7 +606,9 @@ function App() {
                   </div>
                   <p className={`text-[11px] font-semibold mt-1 ${plan.highlight ? 'text-zinc-300' : 'text-zinc-600'}`}>
                     {billingCurrency === 'USD'
-                      ? `≈ $${((USD_PLAN_PRICES[plan.id]?.price ?? 32) / 12).toFixed(2)}/mo equivalent · Zero commission`
+                      ? plan.printer
+                        ? 'Courier fee confirmed post-order · Local printers supported'
+                        : `≈ $${((USD_PLAN_PRICES[plan.id]?.price ?? 32) / 12).toFixed(2)}/mo equivalent · Zero commission`
                       : plan.printer
                         ? 'One-time printer cost · Year 2+ ₹999/yr (₹2.7/day)'
                         : '≈ ₹6.8/day Year-1 · Year 2+ ₹999/yr (₹2.7/day)'}
@@ -648,6 +656,27 @@ function App() {
               </motion.div>
             ))}
           </div>
+
+          {/* Compact collapsed add-on disclosure keeps / simple while removing hidden-pricing doubt */}
+          <details className="mt-8 max-w-2xl mx-auto rounded-2xl bg-white/75 border border-zinc-200/80 px-5 py-3.5 text-sm shadow-2xs group">
+            <summary className="cursor-pointer list-none flex items-center justify-between gap-2 font-bold text-zinc-800 hover:text-primary transition-colors">
+              <span>+ View optional ERP add-on prices (KOT, Inventory, CRM)</span>
+              <ChevronRight className="w-4 h-4 text-zinc-500 transition-transform duration-200 group-open:rotate-90 shrink-0" />
+            </summary>
+            <div className="mt-3.5 pt-3.5 border-t border-zinc-200/70 space-y-2 text-xs sm:text-sm text-zinc-700">
+              <div className="flex justify-between gap-4"><span>Kitchen Order Ticket (KOT)</span><strong className="text-zinc-900 shrink-0">₹499/yr</strong></div>
+              <div className="flex justify-between gap-4"><span>Credit Ledger (Udhaar) Tabs</span><strong className="text-zinc-900 shrink-0">₹499/yr</strong></div>
+              <div className="flex justify-between gap-4"><span>Customer CRM, Loyalty &amp; WhatsApp Bill</span><strong className="text-zinc-900 shrink-0">₹999/yr</strong></div>
+              <div className="flex justify-between gap-4"><span>Barcode Scanning &amp; Label Printing</span><strong className="text-zinc-900 shrink-0">₹999/yr</strong></div>
+              <div className="flex justify-between gap-4"><span>Inventory, Purchase &amp; Stock ERP</span><strong className="text-zinc-900 shrink-0">₹1,999/yr</strong></div>
+              <p className="pt-2 text-[11px] text-zinc-600">
+                Add only the modules your outlet needs anytime. Outside India?{' '}
+                <a href="https://wa.me/917012120844?text=Hi%20CafeQR!%20Please%20share%20USD%20pricing%20for%20optional%20ERP%20add-on%20modules." target="_blank" rel="noopener noreferrer" className="text-[#EA580C] font-bold underline">
+                  Ask for USD add-on quotes on WhatsApp
+                </a>.
+              </p>
+            </div>
+          </details>
         </div>
       </section>
 

@@ -10,7 +10,7 @@ import {
   ShoppingBag,
   ArrowRight
 } from 'lucide-react';
-import { trackEvent } from '../utils/analytics';
+import { trackEvent, formatAttributionSummary } from '../utils/analytics';
 
 interface ContactDemoSectionProps {
   backendApiUrl: string;
@@ -81,13 +81,14 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
 
     setLoading(true);
 
+    const attrSummary = formatAttributionSummary();
     const payload = {
       name: cleanName,
       businessName: cleanBusiness,
       phone: cleanPhone,
       city: cleanCity,
       source: 'LANDING_PAGE_DEMO_FORM',
-      notes: `Business Type: ${businessType} | Requested from landing page Contact for Demo section`,
+      notes: `Business Type: ${businessType} | Requested from landing page Contact for Demo section${attrSummary ? ` | ${attrSummary}` : ''}`,
     };
 
     try {
@@ -141,7 +142,7 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
           
           {/* ── Left Column: Authority & Expectations (Square / Toast Model) ── */}
           <div className="lg:col-span-5 text-left">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-orange-100/80 border border-orange-200/80 rounded-full text-xs font-bold text-[#EA580C] mb-5">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-orange-100/80 border border-orange-200/80 rounded-full text-xs font-bold text-[#C2410C] mb-5">
               <span>Direct Sales & Demo Consultation</span>
             </div>
 
@@ -442,7 +443,7 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
                         <a
                           href={demoUrl}
                           onClick={() => trackEvent('cta_demo_click', { location: 'demo_form_skip_link' })}
-                          className="text-[#EA580C] font-bold hover:underline"
+                          className="text-[#C2410C] font-bold hover:underline"
                         >
                           Open Live Demo &rarr;
                         </a>
